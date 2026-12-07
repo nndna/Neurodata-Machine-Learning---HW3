@@ -1,0 +1,39 @@
+{
+  "MLP": {
+    "best_config": {
+      "hidden": [
+        1024,
+        512,
+        256
+      ],
+      "lr": 0.0003,
+      "dropout": 0.0
+    },
+    "test_acc": 0.5591,
+    "test_loss": 2.5112734130859375,
+    "params": 3805450,
+    "param_memory_mb": 14.516639709472656,
+    "peak_train_mem_mb": NaN,
+    "sec_per_epoch": 3.1346803744633993,
+    "inference_ms_per_image": 0.008654308319091798,
+    "best_val_epoch": 18,
+    "n_configs_searched": 8,
+    "total_search_time_s": 580.7489473819733
+  },
+  "CNN": {
+    "best_config": {
+      "c": 64,
+      "lr": 0.001
+    },
+    "test_acc": 0.835,
+    "test_loss": 0.9065466247558593,
+    "params": 1462730,
+    "param_memory_mb": 5.579872131347656,
+    "peak_train_mem_mb": NaN,
+    "sec_per_epoch": 91.03813062508901,
+    "inference_ms_per_image": 0.7921171188354492,
+    "best_val_epoch": 27,
+    "n_configs_searched": 4,
+    "total_search_time_s": 7387.23246383667
+  }
+}
