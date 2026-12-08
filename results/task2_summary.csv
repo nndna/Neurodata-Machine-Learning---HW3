@@ -1,7 +1,0 @@
-run,params,overfit_epoch_loss_rule,overfit_epoch_gap_rule,min_val_loss,final_val_loss,final_train_acc,final_val_acc,final_gap_acc,test_acc_final_epoch,test_acc_best_val_epoch,sec_per_epoch
-Small CNN (Task 1),631402,8,7,0.6566,1.0747,1.0000,0.8128,0.1872,0.8114,0.8120,39.1160
-Large CNN,5871562,6,6,0.5403,0.9214,1.0000,0.8672,0.1328,0.8634,0.8625,143.7552
-Large + dropout 0.3,5871562,13,13,0.4393,0.6040,0.9984,0.8744,0.1240,0.8742,0.8745,153.9946
-Large + dropout 0.5,5871562,19,23,0.4067,0.4400,0.9970,0.8830,0.1140,0.8815,0.8803,149.1837
-Large + weight decay 5e-4,5871562,8,6,0.4853,0.4853,1.0000,0.8742,0.1258,0.8649,0.8649,140.3765
-Large + weight decay 2e-3,5871562,8,8,0.3584,0.3584,1.0000,0.8872,0.1128,0.8782,0.8782,142.0068
