@@ -1,23 +1,19 @@
-"""Task 4 (creativity): Hybrid CNN + patch-based MLP (Mixer) network.
+# Task 4 (creativity) - hybrid network: CNN + patch-based MLP (Mixer)
+#
+# our idea: convolutions are good at local stuff (edges, textures) because they share weights and look at
+# small windows, but they need many layers until one neuron "sees" the whole image. an MLP connects every
+# input to every output, so it sees everything at once, but it has no idea which pixels are neighbours.
+# so: a short CNN turns the image into an 8x8 grid of local features ("patch tokens"), then Mixer blocks
+# (MLPs) mix information between all 64 positions (global) and between channels.
+# we also train the CNN part alone ("CNN stem only") to see what the MLP part adds.
+# (Mixer blocks are from the MLP-Mixer paper, Tolstikhin et al. 2021)
+# run task 1 first (MLP and CNN configs come from there)
 
-Idea: convolutions are good at local patterns (edges, textures) because of weight sharing and small
-receptive fields, but they need many layers before a neuron "sees" the whole image. MLPs connect every
-input to every output, so they see everything at once but have no notion of locality. The hybrid uses
-a short CNN stem to turn the image into an 8x8 grid of local feature vectors ("patch tokens") and then
-uses Mixer blocks, which are MLPs that mix information across all 64 positions (global) and across
-channels. A version without the Mixer blocks ("CNN stem only") is trained as an ablation to show what
-the MLP part adds.
-"""
-import argparse
-
+import time
 import numpy as np
 import torch
 import matplotlib.pyplot as plt
-
-from common import (FIG_DIR, RES_DIR, setup, set_seed, load_cifar10, train_val_split, fit, evaluate, count_params,
-                    inference_ms_per_image, plot_history, plot_confusions, save_json, save_table, load_json)
-from models import MLP, CNN, HybridCNNMixer
-from task1_mlp_vs_cnn import plot_comparison
+from common import *
 
 
 def draw_architecture(path):
@@ -55,8 +51,8 @@ def draw_architecture(path):
 
 
 def show_token_mixing(model, path, n=16):
-    """Each hidden unit of the first token-mixing MLP has one weight per grid position, so its 64 weights
-    can be shown as an 8x8 map. It shows which positions of the image that unit combines."""
+    # every hidden unit of the first token-mixing MLP has one weight per grid position (64),
+    # so we can draw them as an 8x8 map = which parts of the image this unit combines
     W = model.blocks[0].token_mlp[0].weight.detach().cpu()   # (128, 64)
     fig, axes = plt.subplots(2, n // 2, figsize=(n // 2 * 1.4, 3.2))
     for ax, w in zip(axes.flat, W[:n]):
@@ -69,13 +65,8 @@ def show_token_mixing(model, path, n=16):
     plt.close(fig)
 
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--epochs", type=int, default=30)
-    p.add_argument("--batch-size", type=int, default=128)
-    p.add_argument("--fake", action="store_true")
-    args = p.parse_args()
-
+def main(args):
+    t_start = time.time()
     device = setup()
     draw_architecture(f"{FIG_DIR}/task4_architecture.png")
     x_train, y_train, x_test, y_test = load_cifar10(device, fake=args.fake)
@@ -84,23 +75,27 @@ def main():
     t1 = load_json(f"{RES_DIR}/task1_summary.json")
     mlp_cfg = t1["MLP"]["best_config"] if t1 else {"hidden": [1024, 512, 256], "dropout": 0.3, "lr": 3e-4}
     cnn_cfg = t1["CNN"]["best_config"] if t1 else {"c": 32, "lr": 1e-3}
+    # name: (how to build, learning rate)
     runs = {
         "MLP": (lambda: MLP(hidden=tuple(mlp_cfg["hidden"]), dropout=mlp_cfg["dropout"]), mlp_cfg["lr"]),
-        "CNN": (lambda: CNN(c=cnn_cfg["c"]), cnn_cfg["lr"]),
+        "CNN": (lambda: CNN(c=cnn_cfg["c"], dropout=cnn_cfg.get("dropout", 0.0)), cnn_cfg["lr"]),
         "Hybrid (CNN stem only)": (lambda: HybridCNNMixer(n_blocks=0), 1e-3),
         "Hybrid CNN + Mixer": (lambda: HybridCNNMixer(n_blocks=4), 1e-3),
     }
 
     summary, histories, preds, rows = {}, {}, {}, []
-    for name, (make, lr) in runs.items():
+    for i, (name, (make, lr)) in enumerate(runs.items()):
+        banner(f"run {i + 1}/{len(runs)}: {name}, {args.epochs} epochs")
         set_seed(0)
         model = make().to(device)
+        print(f"{count_params(model):,} parameters")
         opt = torch.optim.Adam(model.parameters(), lr=lr)
         sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, args.epochs)
         hist, best_state = fit(model, x_tr, y_tr, x_val, y_val, args.epochs, opt, sched,
                                batch_size=args.batch_size, tag=name)
         model.load_state_dict(best_state)
         _, test_acc, pred = evaluate(model, x_test, y_test, return_preds=True)
+        print(f"{name}: TEST ACCURACY {test_acc:.4f}")
         n = count_params(model)
         summary[name] = {"test_acc": test_acc, "params": n, "param_memory_mb": n * 4 / 2**20,
                          "sec_per_epoch": float(np.mean(hist["epoch_time"])),
@@ -111,15 +106,16 @@ def main():
         if name == "Hybrid CNN + Mixer":
             show_token_mixing(model, f"{FIG_DIR}/task4_token_mixing_weights.png")
 
+    banner("saving tables and figures")
     save_table(rows, f"{RES_DIR}/task4_summary")
     save_json(histories, f"{RES_DIR}/task4_histories.json")
-    plot_history(histories, f"{FIG_DIR}/task4_curves.png", "Hybrid vs CNN vs MLP")
+    save_json(summary, f"{RES_DIR}/task4_summary.json")
+    plot_history(histories, f"{FIG_DIR}/task4_curves.png", "Hybrid vs CNN vs MLP", colors=MODEL_COLORS)
     plot_comparison(summary, f"{FIG_DIR}/task4_comparison.png")
     plot_confusions(y_test.cpu().numpy(), {f"{k} (test acc {summary[k]['test_acc']:.3f})": preds[k]
-                                           for k in ["CNN", "Hybrid CNN + Mixer"]},
-                    f"{FIG_DIR}/task4_confusion.png")
-    print("Done.")
+                                           for k in ["CNN", "Hybrid CNN + Mixer"]}, f"{FIG_DIR}/task4_confusion.png")
+    print(f"task 4 done in {nice_time(time.time() - t_start)}")
 
 
 if __name__ == "__main__":
-    main()
+    main(get_args(epochs=30, batch_size=128))
