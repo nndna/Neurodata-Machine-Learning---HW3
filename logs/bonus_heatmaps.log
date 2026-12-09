@@ -1,0 +1,115 @@
+device: Tesla T4
+data: 50000 train, 10000 test images
+
+======================================================================
+training 1/3: MLP, 30 epochs
+======================================================================
+  MLP | ep  1/30 | train loss 1.655 acc 0.413 | val loss 1.488 acc 0.467 * | 1.1s/ep, ~34s left
+  MLP | ep  2/30 | train loss 1.423 acc 0.496 | val loss 1.411 acc 0.497 * | 1.0s/ep, ~30s left
+  MLP | ep  3/30 | train loss 1.293 acc 0.545 | val loss 1.344 acc 0.521 * | 0.9s/ep, ~28s left
+  MLP | ep  4/30 | train loss 1.184 acc 0.585 | val loss 1.319 acc 0.541 * | 1.0s/ep, ~26s left
+  MLP | ep  5/30 | train loss 1.078 acc 0.621 | val loss 1.311 acc 0.542 * | 1.0s/ep, ~25s left
+  MLP | ep  6/30 | train loss 0.975 acc 0.658 | val loss 1.311 acc 0.552 * | 0.9s/ep, ~24s left
+  MLP | ep  7/30 | train loss 0.868 acc 0.696 | val loss 1.339 acc 0.554 * | 1.0s/ep, ~23s left
+  MLP | ep  8/30 | train loss 0.765 acc 0.734 | val loss 1.368 acc 0.558 * | 1.0s/ep, ~21s left
+  MLP | ep  9/30 | train loss 0.661 acc 0.770 | val loss 1.430 acc 0.555 | 1.0s/ep, ~20s left
+  MLP | ep 10/30 | train loss 0.560 acc 0.805 | val loss 1.519 acc 0.551 | 1.0s/ep, ~19s left
+  MLP | ep 11/30 | train loss 0.457 acc 0.844 | val loss 1.566 acc 0.565 * | 0.9s/ep, ~18s left
+  MLP | ep 12/30 | train loss 0.363 acc 0.878 | val loss 1.701 acc 0.558 | 0.9s/ep, ~17s left
+  MLP | ep 13/30 | train loss 0.289 acc 0.904 | val loss 1.826 acc 0.554 | 1.0s/ep, ~16s left
+  MLP | ep 14/30 | train loss 0.221 acc 0.929 | val loss 1.916 acc 0.562 | 0.9s/ep, ~15s left
+  MLP | ep 15/30 | train loss 0.164 acc 0.951 | val loss 2.081 acc 0.565 | 1.0s/ep, ~14s left
+  MLP | ep 16/30 | train loss 0.117 acc 0.968 | val loss 2.195 acc 0.559 | 0.9s/ep, ~13s left
+  MLP | ep 17/30 | train loss 0.086 acc 0.977 | val loss 2.326 acc 0.563 | 1.0s/ep, ~12s left
+  MLP | ep 18/30 | train loss 0.062 acc 0.985 | val loss 2.505 acc 0.562 | 0.9s/ep, ~11s left
+  MLP | ep 19/30 | train loss 0.039 acc 0.993 | val loss 2.573 acc 0.568 * | 1.0s/ep, ~10s left
+  MLP | ep 20/30 | train loss 0.025 acc 0.997 | val loss 2.666 acc 0.568 * | 1.0s/ep, ~9s left
+  MLP | ep 21/30 | train loss 0.017 acc 0.998 | val loss 2.744 acc 0.570 * | 1.0s/ep, ~8s left
+  MLP | ep 22/30 | train loss 0.013 acc 0.999 | val loss 2.859 acc 0.573 * | 1.0s/ep, ~7s left
+  MLP | ep 23/30 | train loss 0.010 acc 1.000 | val loss 2.923 acc 0.572 | 1.0s/ep, ~6s left
+  MLP | ep 24/30 | train loss 0.007 acc 1.000 | val loss 2.987 acc 0.571 | 1.0s/ep, ~5s left
+  MLP | ep 25/30 | train loss 0.006 acc 1.000 | val loss 3.020 acc 0.574 * | 1.0s/ep, ~4s left
+  MLP | ep 26/30 | train loss 0.005 acc 1.000 | val loss 3.055 acc 0.573 | 1.0s/ep, ~3s left
+  MLP | ep 27/30 | train loss 0.005 acc 1.000 | val loss 3.075 acc 0.571 | 1.0s/ep, ~2s left
+  MLP | ep 28/30 | train loss 0.004 acc 1.000 | val loss 3.089 acc 0.572 | 1.0s/ep, ~1s left
+  MLP | ep 29/30 | train loss 0.004 acc 1.000 | val loss 3.097 acc 0.571 | 1.0s/ep, ~0s left
+  MLP | ep 30/30 | train loss 0.004 acc 1.000 | val loss 3.099 acc 0.571 | 0.9s/ep, ~0s left
+  MLP done in 29s, best val acc 0.5744  (* = new best)
+MLP: test accuracy 0.5684
+
+======================================================================
+training 2/3: CNN, 30 epochs
+======================================================================
+  CNN | ep  1/30 | train loss 1.316 acc 0.526 | val loss 0.964 acc 0.653 * | 9.1s/ep, ~4m33s left
+  CNN | ep  2/30 | train loss 0.826 acc 0.712 | val loss 0.802 acc 0.716 * | 8.6s/ep, ~4m17s left
+  CNN | ep  3/30 | train loss 0.658 acc 0.769 | val loss 0.689 acc 0.756 * | 8.6s/ep, ~4m06s left
+  CNN | ep  4/30 | train loss 0.541 acc 0.812 | val loss 0.636 acc 0.777 * | 8.5s/ep, ~3m55s left
+  CNN | ep  5/30 | train loss 0.454 acc 0.842 | val loss 0.755 acc 0.743 | 8.5s/ep, ~3m45s left
+  CNN | ep  6/30 | train loss 0.368 acc 0.871 | val loss 0.576 acc 0.802 * | 8.5s/ep, ~3m36s left
+  CNN | ep  7/30 | train loss 0.289 acc 0.900 | val loss 0.599 acc 0.805 * | 8.6s/ep, ~3m26s left
+  CNN | ep  8/30 | train loss 0.216 acc 0.925 | val loss 0.759 acc 0.776 | 8.6s/ep, ~3m17s left
+  CNN | ep  9/30 | train loss 0.165 acc 0.943 | val loss 0.693 acc 0.803 | 8.6s/ep, ~3m08s left
+  CNN | ep 10/30 | train loss 0.103 acc 0.966 | val loss 0.737 acc 0.803 | 8.6s/ep, ~2m59s left
+  CNN | ep 11/30 | train loss 0.068 acc 0.979 | val loss 0.673 acc 0.825 * | 8.6s/ep, ~2m50s left
+  CNN | ep 12/30 | train loss 0.040 acc 0.990 | val loss 0.890 acc 0.796 | 8.6s/ep, ~2m41s left
+  CNN | ep 13/30 | train loss 0.022 acc 0.995 | val loss 0.744 acc 0.825 | 8.6s/ep, ~2m32s left
+  CNN | ep 14/30 | train loss 0.019 acc 0.996 | val loss 0.814 acc 0.824 | 8.6s/ep, ~2m23s left
+  CNN | ep 15/30 | train loss 0.008 acc 0.999 | val loss 0.734 acc 0.841 * | 8.6s/ep, ~2m14s left
+  CNN | ep 16/30 | train loss 0.002 acc 1.000 | val loss 0.724 acc 0.847 * | 8.6s/ep, ~2m05s left
+  CNN | ep 17/30 | train loss 0.001 acc 1.000 | val loss 0.739 acc 0.847 * | 8.6s/ep, ~1m56s left
+  CNN | ep 18/30 | train loss 0.001 acc 1.000 | val loss 0.745 acc 0.849 * | 8.6s/ep, ~1m47s left
+  CNN | ep 19/30 | train loss 0.001 acc 1.000 | val loss 0.753 acc 0.850 * | 8.6s/ep, ~1m38s left
+  CNN | ep 20/30 | train loss 0.001 acc 1.000 | val loss 0.759 acc 0.849 | 8.6s/ep, ~1m29s left
+  CNN | ep 21/30 | train loss 0.001 acc 1.000 | val loss 0.771 acc 0.849 | 8.6s/ep, ~1m20s left
+  CNN | ep 22/30 | train loss 0.000 acc 1.000 | val loss 0.778 acc 0.850 | 8.6s/ep, ~1m11s left
+  CNN | ep 23/30 | train loss 0.000 acc 1.000 | val loss 0.779 acc 0.849 | 8.6s/ep, ~1m02s left
+  CNN | ep 24/30 | train loss 0.000 acc 1.000 | val loss 0.789 acc 0.848 | 8.6s/ep, ~53s left
+  CNN | ep 25/30 | train loss 0.000 acc 1.000 | val loss 0.795 acc 0.849 | 8.6s/ep, ~44s left
+  CNN | ep 26/30 | train loss 0.000 acc 1.000 | val loss 0.796 acc 0.850 | 8.6s/ep, ~35s left
+  CNN | ep 27/30 | train loss 0.000 acc 1.000 | val loss 0.798 acc 0.849 | 8.6s/ep, ~26s left
+  CNN | ep 28/30 | train loss 0.000 acc 1.000 | val loss 0.801 acc 0.850 | 8.6s/ep, ~17s left
+  CNN | ep 29/30 | train loss 0.000 acc 1.000 | val loss 0.798 acc 0.849 | 8.6s/ep, ~8s left
+  CNN | ep 30/30 | train loss 0.000 acc 1.000 | val loss 0.796 acc 0.849 | 8.6s/ep, ~0s left
+  CNN done in 4m28s, best val acc 0.8500  (* = new best)
+CNN: test accuracy 0.8415
+
+======================================================================
+training 3/3: Hybrid CNN + Mixer, 30 epochs
+======================================================================
+  Hybrid CNN + Mixer | ep  1/30 | train loss 1.275 acc 0.537 | val loss 1.072 acc 0.605 * | 13.2s/ep, ~6m36s left
+  Hybrid CNN + Mixer | ep  2/30 | train loss 0.867 acc 0.695 | val loss 0.824 acc 0.716 * | 13.1s/ep, ~6m22s left
+  Hybrid CNN + Mixer | ep  3/30 | train loss 0.704 acc 0.752 | val loss 0.719 acc 0.758 * | 13.1s/ep, ~6m08s left
+  Hybrid CNN + Mixer | ep  4/30 | train loss 0.597 acc 0.791 | val loss 0.724 acc 0.739 | 13.1s/ep, ~5m55s left
+  Hybrid CNN + Mixer | ep  5/30 | train loss 0.502 acc 0.824 | val loss 0.667 acc 0.768 * | 13.1s/ep, ~5m41s left
+  Hybrid CNN + Mixer | ep  6/30 | train loss 0.429 acc 0.850 | val loss 0.628 acc 0.784 * | 13.1s/ep, ~5m27s left
+  Hybrid CNN + Mixer | ep  7/30 | train loss 0.361 acc 0.872 | val loss 0.604 acc 0.793 * | 13.1s/ep, ~5m14s left
+  Hybrid CNN + Mixer | ep  8/30 | train loss 0.299 acc 0.895 | val loss 0.638 acc 0.793 | 13.1s/ep, ~5m00s left
+  Hybrid CNN + Mixer | ep  9/30 | train loss 0.249 acc 0.911 | val loss 0.690 acc 0.793 | 13.1s/ep, ~4m47s left
+  Hybrid CNN + Mixer | ep 10/30 | train loss 0.197 acc 0.931 | val loss 0.680 acc 0.808 * | 13.1s/ep, ~4m33s left
+  Hybrid CNN + Mixer | ep 11/30 | train loss 0.158 acc 0.945 | val loss 0.733 acc 0.808 * | 13.1s/ep, ~4m19s left
+  Hybrid CNN + Mixer | ep 12/30 | train loss 0.127 acc 0.955 | val loss 0.761 acc 0.802 | 13.1s/ep, ~4m06s left
+  Hybrid CNN + Mixer | ep 13/30 | train loss 0.096 acc 0.966 | val loss 0.799 acc 0.804 | 13.1s/ep, ~3m52s left
+  Hybrid CNN + Mixer | ep 14/30 | train loss 0.081 acc 0.972 | val loss 0.841 acc 0.803 | 13.1s/ep, ~3m38s left
+  Hybrid CNN + Mixer | ep 15/30 | train loss 0.062 acc 0.978 | val loss 0.905 acc 0.800 | 13.1s/ep, ~3m24s left
+  Hybrid CNN + Mixer | ep 16/30 | train loss 0.046 acc 0.984 | val loss 0.938 acc 0.809 * | 13.1s/ep, ~3m11s left
+  Hybrid CNN + Mixer | ep 17/30 | train loss 0.035 acc 0.988 | val loss 1.001 acc 0.810 * | 13.1s/ep, ~2m57s left
+  Hybrid CNN + Mixer | ep 18/30 | train loss 0.028 acc 0.990 | val loss 1.008 acc 0.815 * | 13.1s/ep, ~2m44s left
+  Hybrid CNN + Mixer | ep 19/30 | train loss 0.021 acc 0.993 | val loss 1.070 acc 0.810 | 13.1s/ep, ~2m30s left
+  Hybrid CNN + Mixer | ep 20/30 | train loss 0.017 acc 0.994 | val loss 1.104 acc 0.810 | 13.1s/ep, ~2m16s left
+  Hybrid CNN + Mixer | ep 21/30 | train loss 0.013 acc 0.996 | val loss 1.113 acc 0.812 | 13.1s/ep, ~2m02s left
+  Hybrid CNN + Mixer | ep 22/30 | train loss 0.008 acc 0.998 | val loss 1.131 acc 0.821 * | 13.1s/ep, ~1m49s left
+  Hybrid CNN + Mixer | ep 23/30 | train loss 0.006 acc 0.998 | val loss 1.144 acc 0.820 | 13.1s/ep, ~1m35s left
+  Hybrid CNN + Mixer | ep 24/30 | train loss 0.004 acc 0.999 | val loss 1.165 acc 0.822 * | 13.1s/ep, ~1m21s left
+  Hybrid CNN + Mixer | ep 25/30 | train loss 0.002 acc 1.000 | val loss 1.186 acc 0.821 | 13.1s/ep, ~1m08s left
+  Hybrid CNN + Mixer | ep 26/30 | train loss 0.003 acc 0.999 | val loss 1.175 acc 0.822 * | 13.1s/ep, ~54s left
+  Hybrid CNN + Mixer | ep 27/30 | train loss 0.002 acc 1.000 | val loss 1.190 acc 0.824 * | 13.1s/ep, ~40s left
+  Hybrid CNN + Mixer | ep 28/30 | train loss 0.002 acc 1.000 | val loss 1.194 acc 0.824 * | 13.1s/ep, ~27s left
+  Hybrid CNN + Mixer | ep 29/30 | train loss 0.001 acc 1.000 | val loss 1.190 acc 0.825 * | 13.1s/ep, ~13s left
+  Hybrid CNN + Mixer | ep 30/30 | train loss 0.001 acc 1.000 | val loss 1.193 acc 0.825 * | 13.1s/ep, ~0s left
+  Hybrid CNN + Mixer done in 6m49s, best val acc 0.8250  (* = new best)
+Hybrid CNN + Mixer: test accuracy 0.8213
+
+======================================================================
+drawing heatmaps and the gallery of mistakes
+======================================================================
+bonus done in 11m59s. figures: bonus_heatmaps_correct.png, bonus_heatmaps_mistakes.png, bonus_cnn_mistakes.png

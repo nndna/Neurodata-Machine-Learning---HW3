@@ -1,0 +1,298 @@
+device: Tesla T4
+data: 50000 train, 10000 test images
+
+======================================================================
+run 1/6: Small CNN (Task 1, c=64), 40 epochs
+======================================================================
+1,462,730 parameters
+  Small CNN (Task 1, c=64) | ep  1/40 | train loss 1.020 acc 0.634 | val loss 1.112 acc 0.602 * | 8.7s/ep, ~6m21s left
+  Small CNN (Task 1, c=64) | ep  2/40 | train loss 0.683 acc 0.755 | val loss 0.793 acc 0.720 * | 8.3s/ep, ~6m02s left
+  Small CNN (Task 1, c=64) | ep  3/40 | train loss 0.537 acc 0.813 | val loss 0.698 acc 0.756 * | 8.4s/ep, ~5m52s left
+  Small CNN (Task 1, c=64) | ep  4/40 | train loss 0.494 acc 0.830 | val loss 0.676 acc 0.762 * | 8.5s/ep, ~5m43s left
+  Small CNN (Task 1, c=64) | ep  5/40 | train loss 0.349 acc 0.884 | val loss 0.584 acc 0.793 * | 8.7s/ep, ~5m35s left
+  Small CNN (Task 1, c=64) | ep  6/40 | train loss 0.365 acc 0.871 | val loss 0.721 acc 0.772 | 8.7s/ep, ~5m27s left
+  Small CNN (Task 1, c=64) | ep  7/40 | train loss 0.370 acc 0.870 | val loss 0.789 acc 0.760 | 8.6s/ep, ~5m17s left
+  Small CNN (Task 1, c=64) | ep  8/40 | train loss 0.275 acc 0.903 | val loss 0.687 acc 0.786 | 8.5s/ep, ~5m08s left
+  Small CNN (Task 1, c=64) | ep  9/40 | train loss 0.184 acc 0.938 | val loss 0.723 acc 0.797 * | 8.5s/ep, ~4m58s left
+  Small CNN (Task 1, c=64) | ep 10/40 | train loss 0.113 acc 0.961 | val loss 0.745 acc 0.800 * | 8.5s/ep, ~4m48s left
+  Small CNN (Task 1, c=64) | ep 11/40 | train loss 0.120 acc 0.956 | val loss 0.837 acc 0.791 | 8.5s/ep, ~4m38s left
+  Small CNN (Task 1, c=64) | ep 12/40 | train loss 0.071 acc 0.975 | val loss 0.773 acc 0.808 * | 8.5s/ep, ~4m28s left
+  Small CNN (Task 1, c=64) | ep 13/40 | train loss 0.047 acc 0.986 | val loss 0.787 acc 0.815 * | 8.5s/ep, ~4m19s left
+  Small CNN (Task 1, c=64) | ep 14/40 | train loss 0.038 acc 0.987 | val loss 0.857 acc 0.813 | 8.6s/ep, ~4m09s left
+  Small CNN (Task 1, c=64) | ep 15/40 | train loss 0.009 acc 0.999 | val loss 0.797 acc 0.825 * | 8.6s/ep, ~3m59s left
+  Small CNN (Task 1, c=64) | ep 16/40 | train loss 0.002 acc 1.000 | val loss 0.767 acc 0.840 * | 8.5s/ep, ~3m50s left
+  Small CNN (Task 1, c=64) | ep 17/40 | train loss 0.001 acc 1.000 | val loss 0.777 acc 0.840 | 8.5s/ep, ~3m40s left
+  Small CNN (Task 1, c=64) | ep 18/40 | train loss 0.001 acc 1.000 | val loss 0.791 acc 0.841 * | 8.5s/ep, ~3m31s left
+  Small CNN (Task 1, c=64) | ep 19/40 | train loss 0.001 acc 1.000 | val loss 0.810 acc 0.840 | 8.5s/ep, ~3m21s left
+  Small CNN (Task 1, c=64) | ep 20/40 | train loss 0.000 acc 1.000 | val loss 0.826 acc 0.840 | 8.5s/ep, ~3m11s left
+  Small CNN (Task 1, c=64) | ep 21/40 | train loss 0.000 acc 1.000 | val loss 0.826 acc 0.841 | 8.5s/ep, ~3m02s left
+  Small CNN (Task 1, c=64) | ep 22/40 | train loss 0.000 acc 1.000 | val loss 0.832 acc 0.841 * | 8.5s/ep, ~2m52s left
+  Small CNN (Task 1, c=64) | ep 23/40 | train loss 0.000 acc 1.000 | val loss 0.837 acc 0.841 | 8.5s/ep, ~2m43s left
+  Small CNN (Task 1, c=64) | ep 24/40 | train loss 0.000 acc 1.000 | val loss 0.847 acc 0.839 | 8.5s/ep, ~2m33s left
+  Small CNN (Task 1, c=64) | ep 25/40 | train loss 0.000 acc 1.000 | val loss 0.851 acc 0.838 | 8.5s/ep, ~2m23s left
+  Small CNN (Task 1, c=64) | ep 26/40 | train loss 0.000 acc 1.000 | val loss 0.854 acc 0.838 | 8.5s/ep, ~2m14s left
+  Small CNN (Task 1, c=64) | ep 27/40 | train loss 0.000 acc 1.000 | val loss 0.862 acc 0.840 | 8.6s/ep, ~2m04s left
+  Small CNN (Task 1, c=64) | ep 28/40 | train loss 0.000 acc 1.000 | val loss 0.863 acc 0.840 | 8.5s/ep, ~1m55s left
+  Small CNN (Task 1, c=64) | ep 29/40 | train loss 0.000 acc 1.000 | val loss 0.863 acc 0.838 | 8.5s/ep, ~1m45s left
+  Small CNN (Task 1, c=64) | ep 30/40 | train loss 0.000 acc 1.000 | val loss 0.872 acc 0.840 | 8.5s/ep, ~1m35s left
+  Small CNN (Task 1, c=64) | ep 31/40 | train loss 0.000 acc 1.000 | val loss 0.880 acc 0.839 | 8.5s/ep, ~1m26s left
+  Small CNN (Task 1, c=64) | ep 32/40 | train loss 0.000 acc 1.000 | val loss 0.883 acc 0.840 | 8.5s/ep, ~1m16s left
+  Small CNN (Task 1, c=64) | ep 33/40 | train loss 0.000 acc 1.000 | val loss 0.887 acc 0.841 | 8.5s/ep, ~1m07s left
+  Small CNN (Task 1, c=64) | ep 34/40 | train loss 0.000 acc 1.000 | val loss 0.891 acc 0.840 | 8.5s/ep, ~57s left
+  Small CNN (Task 1, c=64) | ep 35/40 | train loss 0.000 acc 1.000 | val loss 0.893 acc 0.841 | 8.5s/ep, ~47s left
+  Small CNN (Task 1, c=64) | ep 36/40 | train loss 0.000 acc 1.000 | val loss 0.896 acc 0.840 | 8.5s/ep, ~38s left
+  Small CNN (Task 1, c=64) | ep 37/40 | train loss 0.000 acc 1.000 | val loss 0.893 acc 0.841 | 8.5s/ep, ~28s left
+  Small CNN (Task 1, c=64) | ep 38/40 | train loss 0.000 acc 1.000 | val loss 0.898 acc 0.842 * | 8.5s/ep, ~19s left
+  Small CNN (Task 1, c=64) | ep 39/40 | train loss 0.000 acc 1.000 | val loss 0.902 acc 0.839 | 8.5s/ep, ~9s left
+  Small CNN (Task 1, c=64) | ep 40/40 | train loss 0.000 acc 1.000 | val loss 0.902 acc 0.841 | 8.5s/ep, ~0s left
+  Small CNN (Task 1, c=64) done in 6m23s, best val acc 0.8416  (* = new best)
+overfitting starts at epoch 5 (loss rule) / 7 (gap rule), test acc 0.8300 (last epoch), 0.8292 (best val epoch)
+
+======================================================================
+run 2/6: Large CNN, 40 epochs
+======================================================================
+5,871,562 parameters
+  Large CNN | ep  1/40 | train loss 0.919 acc 0.670 | val loss 0.972 acc 0.657 * | 12.3s/ep, ~8m52s left
+  Large CNN | ep  2/40 | train loss 0.583 acc 0.796 | val loss 0.681 acc 0.763 * | 12.3s/ep, ~8m39s left
+  Large CNN | ep  3/40 | train loss 0.476 acc 0.837 | val loss 0.638 acc 0.782 * | 12.4s/ep, ~8m26s left
+  Large CNN | ep  4/40 | train loss 0.424 acc 0.856 | val loss 0.626 acc 0.790 * | 12.4s/ep, ~8m12s left
+  Large CNN | ep  5/40 | train loss 0.264 acc 0.914 | val loss 0.534 acc 0.816 * | 12.4s/ep, ~7m59s left
+  Large CNN | ep  6/40 | train loss 0.287 acc 0.897 | val loss 0.663 acc 0.794 | 12.4s/ep, ~7m45s left
+  Large CNN | ep  7/40 | train loss 0.225 acc 0.920 | val loss 0.620 acc 0.810 | 12.4s/ep, ~7m32s left
+  Large CNN | ep  8/40 | train loss 0.236 acc 0.911 | val loss 0.706 acc 0.801 | 12.4s/ep, ~7m18s left
+  Large CNN | ep  9/40 | train loss 0.118 acc 0.955 | val loss 0.636 acc 0.829 * | 12.4s/ep, ~7m04s left
+  Large CNN | ep 10/40 | train loss 0.090 acc 0.967 | val loss 0.696 acc 0.833 * | 12.4s/ep, ~6m51s left
+  Large CNN | ep 11/40 | train loss 0.093 acc 0.967 | val loss 0.737 acc 0.821 | 12.4s/ep, ~6m37s left
+  Large CNN | ep 12/40 | train loss 0.053 acc 0.982 | val loss 0.718 acc 0.835 * | 12.4s/ep, ~6m23s left
+  Large CNN | ep 13/40 | train loss 0.046 acc 0.984 | val loss 0.717 acc 0.838 * | 12.4s/ep, ~6m10s left
+  Large CNN | ep 14/40 | train loss 0.038 acc 0.986 | val loss 0.724 acc 0.840 * | 12.4s/ep, ~5m56s left
+  Large CNN | ep 15/40 | train loss 0.073 acc 0.978 | val loss 0.824 acc 0.830 | 12.4s/ep, ~5m42s left
+  Large CNN | ep 16/40 | train loss 0.015 acc 0.995 | val loss 0.749 acc 0.848 * | 12.4s/ep, ~5m29s left
+  Large CNN | ep 17/40 | train loss 0.021 acc 0.993 | val loss 0.797 acc 0.850 * | 12.4s/ep, ~5m15s left
+  Large CNN | ep 18/40 | train loss 0.015 acc 0.995 | val loss 0.808 acc 0.840 | 12.4s/ep, ~5m01s left
+  Large CNN | ep 19/40 | train loss 0.052 acc 0.982 | val loss 0.948 acc 0.823 | 12.4s/ep, ~4m48s left
+  Large CNN | ep 20/40 | train loss 0.012 acc 0.996 | val loss 0.794 acc 0.851 * | 12.4s/ep, ~4m34s left
+  Large CNN | ep 21/40 | train loss 0.020 acc 0.994 | val loss 0.862 acc 0.845 | 12.4s/ep, ~4m20s left
+  Large CNN | ep 22/40 | train loss 0.020 acc 0.994 | val loss 0.788 acc 0.847 | 12.4s/ep, ~4m06s left
+  Large CNN | ep 23/40 | train loss 0.044 acc 0.985 | val loss 0.973 acc 0.833 | 12.4s/ep, ~3m53s left
+  Large CNN | ep 24/40 | train loss 0.022 acc 0.992 | val loss 0.821 acc 0.839 | 12.4s/ep, ~3m39s left
+  Large CNN | ep 25/40 | train loss 0.006 acc 0.998 | val loss 0.799 acc 0.858 * | 12.4s/ep, ~3m25s left
+  Large CNN | ep 26/40 | train loss 0.007 acc 0.998 | val loss 0.900 acc 0.852 | 12.4s/ep, ~3m12s left
+  Large CNN | ep 27/40 | train loss 0.008 acc 0.997 | val loss 0.866 acc 0.855 | 12.4s/ep, ~2m58s left
+  Large CNN | ep 28/40 | train loss 0.005 acc 0.998 | val loss 0.843 acc 0.862 * | 12.4s/ep, ~2m44s left
+  Large CNN | ep 29/40 | train loss 0.000 acc 1.000 | val loss 0.818 acc 0.869 * | 12.4s/ep, ~2m30s left
+  Large CNN | ep 30/40 | train loss 0.000 acc 1.000 | val loss 0.823 acc 0.870 * | 12.4s/ep, ~2m17s left
+  Large CNN | ep 31/40 | train loss 0.000 acc 1.000 | val loss 0.828 acc 0.871 * | 12.4s/ep, ~2m03s left
+  Large CNN | ep 32/40 | train loss 0.000 acc 1.000 | val loss 0.832 acc 0.871 * | 12.4s/ep, ~1m49s left
+  Large CNN | ep 33/40 | train loss 0.000 acc 1.000 | val loss 0.835 acc 0.873 * | 12.4s/ep, ~1m36s left
+  Large CNN | ep 34/40 | train loss 0.000 acc 1.000 | val loss 0.840 acc 0.872 | 12.4s/ep, ~1m22s left
+  Large CNN | ep 35/40 | train loss 0.000 acc 1.000 | val loss 0.840 acc 0.872 | 12.4s/ep, ~1m08s left
+  Large CNN | ep 36/40 | train loss 0.000 acc 1.000 | val loss 0.845 acc 0.874 * | 12.4s/ep, ~54s left
+  Large CNN | ep 37/40 | train loss 0.000 acc 1.000 | val loss 0.845 acc 0.872 | 12.4s/ep, ~41s left
+  Large CNN | ep 38/40 | train loss 0.000 acc 1.000 | val loss 0.851 acc 0.873 | 12.4s/ep, ~27s left
+  Large CNN | ep 39/40 | train loss 0.000 acc 1.000 | val loss 0.850 acc 0.872 | 12.4s/ep, ~13s left
+  Large CNN | ep 40/40 | train loss 0.000 acc 1.000 | val loss 0.856 acc 0.873 | 12.4s/ep, ~0s left
+  Large CNN done in 9m09s, best val acc 0.8738  (* = new best)
+overfitting starts at epoch 5 (loss rule) / 6 (gap rule), test acc 0.8646 (last epoch), 0.8639 (best val epoch)
+
+======================================================================
+run 3/6: Large + dropout 0.3, 40 epochs
+======================================================================
+5,871,562 parameters
+  Large + dropout 0.3 | ep  1/40 | train loss 1.137 acc 0.604 | val loss 1.174 acc 0.584 * | 12.5s/ep, ~8m58s left
+  Large + dropout 0.3 | ep  2/40 | train loss 0.797 acc 0.723 | val loss 0.847 acc 0.700 * | 12.5s/ep, ~8m45s left
+  Large + dropout 0.3 | ep  3/40 | train loss 0.726 acc 0.750 | val loss 0.817 acc 0.716 * | 12.5s/ep, ~8m31s left
+  Large + dropout 0.3 | ep  4/40 | train loss 0.607 acc 0.793 | val loss 0.727 acc 0.749 * | 12.5s/ep, ~8m17s left
+  Large + dropout 0.3 | ep  5/40 | train loss 0.474 acc 0.834 | val loss 0.611 acc 0.784 * | 12.5s/ep, ~8m03s left
+  Large + dropout 0.3 | ep  6/40 | train loss 0.405 acc 0.859 | val loss 0.546 acc 0.812 * | 12.5s/ep, ~7m49s left
+  Large + dropout 0.3 | ep  7/40 | train loss 0.347 acc 0.880 | val loss 0.538 acc 0.813 * | 12.5s/ep, ~7m36s left
+  Large + dropout 0.3 | ep  8/40 | train loss 0.296 acc 0.902 | val loss 0.488 acc 0.832 * | 12.5s/ep, ~7m22s left
+  Large + dropout 0.3 | ep  9/40 | train loss 0.268 acc 0.908 | val loss 0.507 acc 0.824 | 12.5s/ep, ~7m08s left
+  Large + dropout 0.3 | ep 10/40 | train loss 0.229 acc 0.922 | val loss 0.472 acc 0.839 * | 12.5s/ep, ~6m54s left
+  Large + dropout 0.3 | ep 11/40 | train loss 0.183 acc 0.938 | val loss 0.445 acc 0.851 * | 12.5s/ep, ~6m40s left
+  Large + dropout 0.3 | ep 12/40 | train loss 0.157 acc 0.947 | val loss 0.457 acc 0.850 | 12.5s/ep, ~6m26s left
+  Large + dropout 0.3 | ep 13/40 | train loss 0.157 acc 0.945 | val loss 0.482 acc 0.847 | 12.5s/ep, ~6m13s left
+  Large + dropout 0.3 | ep 14/40 | train loss 0.108 acc 0.963 | val loss 0.464 acc 0.855 * | 12.5s/ep, ~5m59s left
+  Large + dropout 0.3 | ep 15/40 | train loss 0.085 acc 0.974 | val loss 0.438 acc 0.865 * | 12.5s/ep, ~5m45s left
+  Large + dropout 0.3 | ep 16/40 | train loss 0.091 acc 0.968 | val loss 0.503 acc 0.854 | 12.5s/ep, ~5m31s left
+  Large + dropout 0.3 | ep 17/40 | train loss 0.082 acc 0.973 | val loss 0.493 acc 0.855 | 12.5s/ep, ~5m17s left
+  Large + dropout 0.3 | ep 18/40 | train loss 0.082 acc 0.973 | val loss 0.549 acc 0.853 | 12.5s/ep, ~5m03s left
+  Large + dropout 0.3 | ep 19/40 | train loss 0.049 acc 0.986 | val loss 0.503 acc 0.861 | 12.5s/ep, ~4m50s left
+  Large + dropout 0.3 | ep 20/40 | train loss 0.049 acc 0.984 | val loss 0.543 acc 0.862 | 12.5s/ep, ~4m36s left
+  Large + dropout 0.3 | ep 21/40 | train loss 0.051 acc 0.982 | val loss 0.498 acc 0.863 | 12.5s/ep, ~4m22s left
+  Large + dropout 0.3 | ep 22/40 | train loss 0.030 acc 0.992 | val loss 0.483 acc 0.868 * | 12.5s/ep, ~4m08s left
+  Large + dropout 0.3 | ep 23/40 | train loss 0.026 acc 0.992 | val loss 0.524 acc 0.870 * | 12.5s/ep, ~3m54s left
+  Large + dropout 0.3 | ep 24/40 | train loss 0.039 acc 0.986 | val loss 0.579 acc 0.863 | 12.5s/ep, ~3m41s left
+  Large + dropout 0.3 | ep 25/40 | train loss 0.025 acc 0.993 | val loss 0.512 acc 0.871 * | 12.5s/ep, ~3m27s left
+  Large + dropout 0.3 | ep 26/40 | train loss 0.018 acc 0.996 | val loss 0.516 acc 0.871 * | 12.5s/ep, ~3m13s left
+  Large + dropout 0.3 | ep 27/40 | train loss 0.019 acc 0.994 | val loss 0.572 acc 0.869 | 12.5s/ep, ~2m59s left
+  Large + dropout 0.3 | ep 28/40 | train loss 0.017 acc 0.995 | val loss 0.531 acc 0.872 * | 12.5s/ep, ~2m45s left
+  Large + dropout 0.3 | ep 29/40 | train loss 0.012 acc 0.997 | val loss 0.527 acc 0.877 * | 12.5s/ep, ~2m31s left
+  Large + dropout 0.3 | ep 30/40 | train loss 0.008 acc 0.998 | val loss 0.533 acc 0.874 | 12.5s/ep, ~2m18s left
+  Large + dropout 0.3 | ep 31/40 | train loss 0.007 acc 0.998 | val loss 0.580 acc 0.872 | 12.5s/ep, ~2m04s left
+  Large + dropout 0.3 | ep 32/40 | train loss 0.005 acc 0.999 | val loss 0.539 acc 0.878 * | 12.5s/ep, ~1m50s left
+  Large + dropout 0.3 | ep 33/40 | train loss 0.005 acc 0.999 | val loss 0.577 acc 0.874 | 12.5s/ep, ~1m36s left
+  Large + dropout 0.3 | ep 34/40 | train loss 0.007 acc 0.998 | val loss 0.569 acc 0.877 | 12.5s/ep, ~1m22s left
+  Large + dropout 0.3 | ep 35/40 | train loss 0.004 acc 0.999 | val loss 0.590 acc 0.876 | 12.5s/ep, ~1m09s left
+  Large + dropout 0.3 | ep 36/40 | train loss 0.004 acc 0.999 | val loss 0.573 acc 0.876 | 12.5s/ep, ~55s left
+  Large + dropout 0.3 | ep 37/40 | train loss 0.010 acc 0.997 | val loss 0.608 acc 0.868 | 12.5s/ep, ~41s left
+  Large + dropout 0.3 | ep 38/40 | train loss 0.007 acc 0.998 | val loss 0.585 acc 0.873 | 12.5s/ep, ~27s left
+  Large + dropout 0.3 | ep 39/40 | train loss 0.004 acc 0.999 | val loss 0.590 acc 0.878 * | 12.5s/ep, ~13s left
+  Large + dropout 0.3 | ep 40/40 | train loss 0.003 acc 0.999 | val loss 0.580 acc 0.883 * | 12.5s/ep, ~0s left
+  Large + dropout 0.3 done in 9m12s, best val acc 0.8826  (* = new best)
+overfitting starts at epoch 11 (loss rule) / 14 (gap rule), test acc 0.8738 (last epoch), 0.8738 (best val epoch)
+
+======================================================================
+run 4/6: Large + dropout 0.5, 40 epochs
+======================================================================
+5,871,562 parameters
+  Large + dropout 0.5 | ep  1/40 | train loss 1.168 acc 0.574 | val loss 1.202 acc 0.559 * | 12.4s/ep, ~8m57s left
+  Large + dropout 0.5 | ep  2/40 | train loss 1.008 acc 0.645 | val loss 1.042 acc 0.634 * | 12.5s/ep, ~8m44s left
+  Large + dropout 0.5 | ep  3/40 | train loss 0.976 acc 0.664 | val loss 1.013 acc 0.649 * | 12.5s/ep, ~8m30s left
+  Large + dropout 0.5 | ep  4/40 | train loss 0.799 acc 0.728 | val loss 0.871 acc 0.700 * | 12.5s/ep, ~8m16s left
+  Large + dropout 0.5 | ep  5/40 | train loss 0.661 acc 0.771 | val loss 0.723 acc 0.744 * | 12.5s/ep, ~8m02s left
+  Large + dropout 0.5 | ep  6/40 | train loss 0.518 acc 0.819 | val loss 0.609 acc 0.786 * | 12.5s/ep, ~7m49s left
+  Large + dropout 0.5 | ep  7/40 | train loss 0.464 acc 0.836 | val loss 0.574 acc 0.796 * | 12.5s/ep, ~7m35s left
+  Large + dropout 0.5 | ep  8/40 | train loss 0.446 acc 0.850 | val loss 0.563 acc 0.806 * | 12.5s/ep, ~7m21s left
+  Large + dropout 0.5 | ep  9/40 | train loss 0.385 acc 0.865 | val loss 0.508 acc 0.819 * | 12.4s/ep, ~7m07s left
+  Large + dropout 0.5 | ep 10/40 | train loss 0.368 acc 0.868 | val loss 0.514 acc 0.824 * | 12.5s/ep, ~6m53s left
+  Large + dropout 0.5 | ep 11/40 | train loss 0.385 acc 0.862 | val loss 0.558 acc 0.805 | 12.4s/ep, ~6m40s left
+  Large + dropout 0.5 | ep 12/40 | train loss 0.277 acc 0.909 | val loss 0.443 acc 0.848 * | 12.5s/ep, ~6m26s left
+  Large + dropout 0.5 | ep 13/40 | train loss 0.268 acc 0.908 | val loss 0.462 acc 0.839 | 12.5s/ep, ~6m12s left
+  Large + dropout 0.5 | ep 14/40 | train loss 0.250 acc 0.912 | val loss 0.463 acc 0.838 | 12.4s/ep, ~5m58s left
+  Large + dropout 0.5 | ep 15/40 | train loss 0.214 acc 0.928 | val loss 0.426 acc 0.854 * | 12.5s/ep, ~5m44s left
+  Large + dropout 0.5 | ep 16/40 | train loss 0.224 acc 0.923 | val loss 0.435 acc 0.847 | 12.5s/ep, ~5m31s left
+  Large + dropout 0.5 | ep 17/40 | train loss 0.184 acc 0.939 | val loss 0.422 acc 0.858 * | 12.4s/ep, ~5m17s left
+  Large + dropout 0.5 | ep 18/40 | train loss 0.193 acc 0.934 | val loss 0.448 acc 0.856 | 12.4s/ep, ~5m03s left
+  Large + dropout 0.5 | ep 19/40 | train loss 0.166 acc 0.943 | val loss 0.453 acc 0.855 | 12.5s/ep, ~4m49s left
+  Large + dropout 0.5 | ep 20/40 | train loss 0.168 acc 0.945 | val loss 0.459 acc 0.856 | 12.5s/ep, ~4m35s left
+  Large + dropout 0.5 | ep 21/40 | train loss 0.130 acc 0.958 | val loss 0.427 acc 0.872 * | 12.5s/ep, ~4m22s left
+  Large + dropout 0.5 | ep 22/40 | train loss 0.128 acc 0.954 | val loss 0.446 acc 0.860 | 12.5s/ep, ~4m08s left
+  Large + dropout 0.5 | ep 23/40 | train loss 0.105 acc 0.964 | val loss 0.438 acc 0.867 | 12.5s/ep, ~3m54s left
+  Large + dropout 0.5 | ep 24/40 | train loss 0.100 acc 0.967 | val loss 0.435 acc 0.865 | 12.5s/ep, ~3m40s left
+  Large + dropout 0.5 | ep 25/40 | train loss 0.085 acc 0.972 | val loss 0.416 acc 0.872 | 12.5s/ep, ~3m26s left
+  Large + dropout 0.5 | ep 26/40 | train loss 0.100 acc 0.965 | val loss 0.503 acc 0.858 | 12.5s/ep, ~3m13s left
+  Large + dropout 0.5 | ep 27/40 | train loss 0.083 acc 0.972 | val loss 0.462 acc 0.867 | 12.5s/ep, ~2m59s left
+  Large + dropout 0.5 | ep 28/40 | train loss 0.060 acc 0.982 | val loss 0.443 acc 0.875 * | 12.5s/ep, ~2m45s left
+  Large + dropout 0.5 | ep 29/40 | train loss 0.059 acc 0.981 | val loss 0.456 acc 0.875 * | 12.5s/ep, ~2m31s left
+  Large + dropout 0.5 | ep 30/40 | train loss 0.049 acc 0.983 | val loss 0.433 acc 0.876 * | 12.5s/ep, ~2m18s left
+  Large + dropout 0.5 | ep 31/40 | train loss 0.052 acc 0.984 | val loss 0.443 acc 0.873 | 12.5s/ep, ~2m04s left
+  Large + dropout 0.5 | ep 32/40 | train loss 0.037 acc 0.989 | val loss 0.419 acc 0.887 * | 12.4s/ep, ~1m50s left
+  Large + dropout 0.5 | ep 33/40 | train loss 0.055 acc 0.983 | val loss 0.463 acc 0.868 | 12.5s/ep, ~1m36s left
+  Large + dropout 0.5 | ep 34/40 | train loss 0.034 acc 0.990 | val loss 0.451 acc 0.876 | 12.5s/ep, ~1m22s left
+  Large + dropout 0.5 | ep 35/40 | train loss 0.032 acc 0.990 | val loss 0.458 acc 0.880 | 12.5s/ep, ~1m09s left
+  Large + dropout 0.5 | ep 36/40 | train loss 0.027 acc 0.994 | val loss 0.416 acc 0.884 | 12.4s/ep, ~55s left
+  Large + dropout 0.5 | ep 37/40 | train loss 0.025 acc 0.993 | val loss 0.455 acc 0.882 | 12.5s/ep, ~41s left
+  Large + dropout 0.5 | ep 38/40 | train loss 0.021 acc 0.994 | val loss 0.479 acc 0.876 | 12.5s/ep, ~27s left
+  Large + dropout 0.5 | ep 39/40 | train loss 0.017 acc 0.995 | val loss 0.441 acc 0.880 | 12.4s/ep, ~13s left
+  Large + dropout 0.5 | ep 40/40 | train loss 0.018 acc 0.996 | val loss 0.460 acc 0.882 | 12.5s/ep, ~0s left
+  Large + dropout 0.5 done in 9m11s, best val acc 0.8870  (* = new best)
+overfitting starts at epoch 17 (loss rule) / 24 (gap rule), test acc 0.8694 (last epoch), 0.8750 (best val epoch)
+
+======================================================================
+run 5/6: Large + weight decay 5e-4, 40 epochs
+======================================================================
+5,871,562 parameters
+  Large + weight decay 5e-4 | ep  1/40 | train loss 0.950 acc 0.661 | val loss 0.990 acc 0.652 * | 12.4s/ep, ~8m57s left
+  Large + weight decay 5e-4 | ep  2/40 | train loss 0.605 acc 0.788 | val loss 0.691 acc 0.750 * | 12.4s/ep, ~8m43s left
+  Large + weight decay 5e-4 | ep  3/40 | train loss 0.509 acc 0.827 | val loss 0.672 acc 0.766 * | 12.4s/ep, ~8m30s left
+  Large + weight decay 5e-4 | ep  4/40 | train loss 0.514 acc 0.829 | val loss 0.696 acc 0.762 | 12.4s/ep, ~8m16s left
+  Large + weight decay 5e-4 | ep  5/40 | train loss 0.289 acc 0.903 | val loss 0.521 acc 0.825 * | 12.5s/ep, ~8m02s left
+  Large + weight decay 5e-4 | ep  6/40 | train loss 0.358 acc 0.878 | val loss 0.695 acc 0.797 | 12.4s/ep, ~7m48s left
+  Large + weight decay 5e-4 | ep  7/40 | train loss 0.330 acc 0.886 | val loss 0.726 acc 0.785 | 12.5s/ep, ~7m34s left
+  Large + weight decay 5e-4 | ep  8/40 | train loss 0.149 acc 0.947 | val loss 0.561 acc 0.822 | 12.5s/ep, ~7m21s left
+  Large + weight decay 5e-4 | ep  9/40 | train loss 0.175 acc 0.936 | val loss 0.660 acc 0.814 | 12.5s/ep, ~7m07s left
+  Large + weight decay 5e-4 | ep 10/40 | train loss 0.076 acc 0.974 | val loss 0.561 acc 0.842 * | 12.5s/ep, ~6m53s left
+  Large + weight decay 5e-4 | ep 11/40 | train loss 0.125 acc 0.957 | val loss 0.673 acc 0.816 | 12.5s/ep, ~6m40s left
+  Large + weight decay 5e-4 | ep 12/40 | train loss 0.088 acc 0.970 | val loss 0.638 acc 0.832 | 12.5s/ep, ~6m26s left
+  Large + weight decay 5e-4 | ep 13/40 | train loss 0.054 acc 0.983 | val loss 0.598 acc 0.838 | 12.4s/ep, ~6m12s left
+  Large + weight decay 5e-4 | ep 14/40 | train loss 0.043 acc 0.986 | val loss 0.665 acc 0.838 | 12.4s/ep, ~5m58s left
+  Large + weight decay 5e-4 | ep 15/40 | train loss 0.043 acc 0.985 | val loss 0.693 acc 0.836 | 12.5s/ep, ~5m44s left
+  Large + weight decay 5e-4 | ep 16/40 | train loss 0.051 acc 0.982 | val loss 0.661 acc 0.844 * | 12.5s/ep, ~5m31s left
+  Large + weight decay 5e-4 | ep 17/40 | train loss 0.051 acc 0.981 | val loss 0.773 acc 0.826 | 12.4s/ep, ~5m17s left
+  Large + weight decay 5e-4 | ep 18/40 | train loss 0.021 acc 0.994 | val loss 0.661 acc 0.852 * | 12.5s/ep, ~5m03s left
+  Large + weight decay 5e-4 | ep 19/40 | train loss 0.039 acc 0.987 | val loss 0.771 acc 0.837 | 12.4s/ep, ~4m49s left
+  Large + weight decay 5e-4 | ep 20/40 | train loss 0.017 acc 0.995 | val loss 0.687 acc 0.850 | 12.4s/ep, ~4m35s left
+  Large + weight decay 5e-4 | ep 21/40 | train loss 0.007 acc 0.998 | val loss 0.632 acc 0.865 * | 12.4s/ep, ~4m22s left
+  Large + weight decay 5e-4 | ep 22/40 | train loss 0.001 acc 1.000 | val loss 0.600 acc 0.868 * | 12.5s/ep, ~4m08s left
+  Large + weight decay 5e-4 | ep 23/40 | train loss 0.000 acc 1.000 | val loss 0.549 acc 0.880 * | 12.5s/ep, ~3m54s left
+  Large + weight decay 5e-4 | ep 24/40 | train loss 0.000 acc 1.000 | val loss 0.540 acc 0.877 | 12.4s/ep, ~3m40s left
+  Large + weight decay 5e-4 | ep 25/40 | train loss 0.000 acc 1.000 | val loss 0.530 acc 0.878 | 12.5s/ep, ~3m26s left
+  Large + weight decay 5e-4 | ep 26/40 | train loss 0.000 acc 1.000 | val loss 0.521 acc 0.877 | 12.4s/ep, ~3m13s left
+  Large + weight decay 5e-4 | ep 27/40 | train loss 0.000 acc 1.000 | val loss 0.511 acc 0.877 | 12.4s/ep, ~2m59s left
+  Large + weight decay 5e-4 | ep 28/40 | train loss 0.000 acc 1.000 | val loss 0.502 acc 0.879 | 12.4s/ep, ~2m45s left
+  Large + weight decay 5e-4 | ep 29/40 | train loss 0.001 acc 1.000 | val loss 0.492 acc 0.880 | 12.4s/ep, ~2m31s left
+  Large + weight decay 5e-4 | ep 30/40 | train loss 0.001 acc 1.000 | val loss 0.487 acc 0.882 * | 12.5s/ep, ~2m17s left
+  Large + weight decay 5e-4 | ep 31/40 | train loss 0.001 acc 1.000 | val loss 0.483 acc 0.881 | 12.4s/ep, ~2m04s left
+  Large + weight decay 5e-4 | ep 32/40 | train loss 0.001 acc 1.000 | val loss 0.476 acc 0.880 | 12.4s/ep, ~1m50s left
+  Large + weight decay 5e-4 | ep 33/40 | train loss 0.001 acc 1.000 | val loss 0.475 acc 0.881 | 12.4s/ep, ~1m36s left
+  Large + weight decay 5e-4 | ep 34/40 | train loss 0.001 acc 1.000 | val loss 0.471 acc 0.881 | 12.4s/ep, ~1m22s left
+  Large + weight decay 5e-4 | ep 35/40 | train loss 0.001 acc 1.000 | val loss 0.469 acc 0.881 | 12.4s/ep, ~1m08s left
+  Large + weight decay 5e-4 | ep 36/40 | train loss 0.001 acc 1.000 | val loss 0.465 acc 0.879 | 12.5s/ep, ~55s left
+  Large + weight decay 5e-4 | ep 37/40 | train loss 0.001 acc 1.000 | val loss 0.464 acc 0.879 | 12.5s/ep, ~41s left
+  Large + weight decay 5e-4 | ep 38/40 | train loss 0.001 acc 1.000 | val loss 0.460 acc 0.878 | 12.4s/ep, ~27s left
+  Large + weight decay 5e-4 | ep 39/40 | train loss 0.001 acc 1.000 | val loss 0.460 acc 0.879 | 12.4s/ep, ~13s left
+  Large + weight decay 5e-4 | ep 40/40 | train loss 0.001 acc 1.000 | val loss 0.460 acc 0.879 | 12.4s/ep, ~0s left
+  Large + weight decay 5e-4 done in 9m11s, best val acc 0.8816  (* = new best)
+overfitting starts at epoch 5 (loss rule) / 7 (gap rule), test acc 0.8698 (last epoch), 0.8679 (best val epoch)
+
+======================================================================
+run 6/6: Large + weight decay 2e-3, 40 epochs
+======================================================================
+5,871,562 parameters
+  Large + weight decay 2e-3 | ep  1/40 | train loss 0.922 acc 0.675 | val loss 0.970 acc 0.665 * | 12.4s/ep, ~8m57s left
+  Large + weight decay 2e-3 | ep  2/40 | train loss 0.645 acc 0.776 | val loss 0.739 acc 0.742 * | 12.4s/ep, ~8m43s left
+  Large + weight decay 2e-3 | ep  3/40 | train loss 0.530 acc 0.818 | val loss 0.676 acc 0.764 * | 12.4s/ep, ~8m30s left
+  Large + weight decay 2e-3 | ep  4/40 | train loss 0.469 acc 0.839 | val loss 0.637 acc 0.777 * | 12.4s/ep, ~8m16s left
+  Large + weight decay 2e-3 | ep  5/40 | train loss 0.394 acc 0.865 | val loss 0.627 acc 0.786 * | 12.5s/ep, ~8m02s left
+  Large + weight decay 2e-3 | ep  6/40 | train loss 0.363 acc 0.866 | val loss 0.659 acc 0.790 * | 12.5s/ep, ~7m48s left
+  Large + weight decay 2e-3 | ep  7/40 | train loss 0.298 acc 0.892 | val loss 0.600 acc 0.799 * | 12.5s/ep, ~7m35s left
+  Large + weight decay 2e-3 | ep  8/40 | train loss 0.372 acc 0.865 | val loss 0.757 acc 0.774 | 12.5s/ep, ~7m21s left
+  Large + weight decay 2e-3 | ep  9/40 | train loss 0.231 acc 0.924 | val loss 0.609 acc 0.808 * | 12.4s/ep, ~7m07s left
+  Large + weight decay 2e-3 | ep 10/40 | train loss 0.259 acc 0.913 | val loss 0.733 acc 0.787 | 12.5s/ep, ~6m53s left
+  Large + weight decay 2e-3 | ep 11/40 | train loss 0.164 acc 0.940 | val loss 0.659 acc 0.808 | 12.5s/ep, ~6m39s left
+  Large + weight decay 2e-3 | ep 12/40 | train loss 0.113 acc 0.963 | val loss 0.622 acc 0.823 * | 12.4s/ep, ~6m26s left
+  Large + weight decay 2e-3 | ep 13/40 | train loss 0.105 acc 0.964 | val loss 0.608 acc 0.823 * | 12.4s/ep, ~6m12s left
+  Large + weight decay 2e-3 | ep 14/40 | train loss 0.203 acc 0.928 | val loss 0.815 acc 0.793 | 12.4s/ep, ~5m58s left
+  Large + weight decay 2e-3 | ep 15/40 | train loss 0.114 acc 0.962 | val loss 0.610 acc 0.824 * | 12.4s/ep, ~5m44s left
+  Large + weight decay 2e-3 | ep 16/40 | train loss 0.099 acc 0.965 | val loss 0.682 acc 0.819 | 12.4s/ep, ~5m30s left
+  Large + weight decay 2e-3 | ep 17/40 | train loss 0.131 acc 0.956 | val loss 0.727 acc 0.807 | 12.4s/ep, ~5m17s left
+  Large + weight decay 2e-3 | ep 18/40 | train loss 0.172 acc 0.939 | val loss 0.770 acc 0.791 | 12.4s/ep, ~5m03s left
+  Large + weight decay 2e-3 | ep 19/40 | train loss 0.108 acc 0.964 | val loss 0.619 acc 0.822 | 12.4s/ep, ~4m49s left
+  Large + weight decay 2e-3 | ep 20/40 | train loss 0.141 acc 0.951 | val loss 0.733 acc 0.810 | 12.4s/ep, ~4m35s left
+  Large + weight decay 2e-3 | ep 21/40 | train loss 0.086 acc 0.972 | val loss 0.653 acc 0.824 | 12.4s/ep, ~4m21s left
+  Large + weight decay 2e-3 | ep 22/40 | train loss 0.081 acc 0.975 | val loss 0.599 acc 0.834 * | 12.4s/ep, ~4m08s left
+  Large + weight decay 2e-3 | ep 23/40 | train loss 0.124 acc 0.957 | val loss 0.618 acc 0.818 | 12.4s/ep, ~3m54s left
+  Large + weight decay 2e-3 | ep 24/40 | train loss 0.157 acc 0.948 | val loss 0.640 acc 0.804 | 12.4s/ep, ~3m40s left
+  Large + weight decay 2e-3 | ep 25/40 | train loss 0.100 acc 0.968 | val loss 0.579 acc 0.831 | 12.5s/ep, ~3m26s left
+  Large + weight decay 2e-3 | ep 26/40 | train loss 0.089 acc 0.969 | val loss 0.636 acc 0.823 | 12.5s/ep, ~3m13s left
+  Large + weight decay 2e-3 | ep 27/40 | train loss 0.033 acc 0.992 | val loss 0.599 acc 0.840 * | 12.4s/ep, ~2m59s left
+  Large + weight decay 2e-3 | ep 28/40 | train loss 0.012 acc 0.999 | val loss 0.493 acc 0.861 * | 12.4s/ep, ~2m45s left
+  Large + weight decay 2e-3 | ep 29/40 | train loss 0.003 acc 1.000 | val loss 0.405 acc 0.880 * | 12.5s/ep, ~2m31s left
+  Large + weight decay 2e-3 | ep 30/40 | train loss 0.003 acc 1.000 | val loss 0.378 acc 0.886 * | 12.5s/ep, ~2m17s left
+  Large + weight decay 2e-3 | ep 31/40 | train loss 0.004 acc 1.000 | val loss 0.375 acc 0.887 * | 12.4s/ep, ~2m04s left
+  Large + weight decay 2e-3 | ep 32/40 | train loss 0.004 acc 1.000 | val loss 0.372 acc 0.887 * | 12.5s/ep, ~1m50s left
+  Large + weight decay 2e-3 | ep 33/40 | train loss 0.004 acc 1.000 | val loss 0.368 acc 0.887 | 12.4s/ep, ~1m36s left
+  Large + weight decay 2e-3 | ep 34/40 | train loss 0.004 acc 1.000 | val loss 0.374 acc 0.886 | 12.5s/ep, ~1m22s left
+  Large + weight decay 2e-3 | ep 35/40 | train loss 0.007 acc 1.000 | val loss 0.415 acc 0.874 | 12.4s/ep, ~1m08s left
+  Large + weight decay 2e-3 | ep 36/40 | train loss 0.520 acc 0.827 | val loss 0.707 acc 0.757 | 12.4s/ep, ~55s left
+  Large + weight decay 2e-3 | ep 37/40 | train loss 0.531 acc 0.821 | val loss 0.890 acc 0.747 | 12.4s/ep, ~41s left
+  Large + weight decay 2e-3 | ep 38/40 | train loss 0.190 acc 0.935 | val loss 0.587 acc 0.814 | 12.4s/ep, ~27s left
+  Large + weight decay 2e-3 | ep 39/40 | train loss 0.125 acc 0.960 | val loss 0.536 acc 0.832 | 12.4s/ep, ~13s left
+  Large + weight decay 2e-3 | ep 40/40 | train loss 0.176 acc 0.939 | val loss 0.694 acc 0.802 | 12.4s/ep, ~0s left
+  Large + weight decay 2e-3 done in 9m11s, best val acc 0.8870  (* = new best)
+overfitting starts at epoch 7 (loss rule) / 9 (gap rule), test acc 0.8080 (last epoch), 0.8807 (best val epoch)
+
+======================================================================
+saving tables and figures
+======================================================================
+| run | params | overfit_epoch_loss_rule | overfit_epoch_gap_rule | min_val_loss | final_val_loss | final_train_acc | final_val_acc | final_gap_acc | test_acc_final_epoch | test_acc_best_val_epoch | sec_per_epoch |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Small CNN (Task 1, c=64) | 1462730 | 5 | 7 | 0.5845 | 0.9024 | 1.0000 | 0.8408 | 0.1592 | 0.8300 | 0.8292 | 8.5336 |
+| Large CNN | 5871562 | 5 | 6 | 0.5338 | 0.8558 | 1.0000 | 0.8730 | 0.1270 | 0.8646 | 0.8639 | 12.3801 |
+| Large + dropout 0.3 | 5871562 | 11 | 14 | 0.4383 | 0.5797 | 0.9993 | 0.8826 | 0.1167 | 0.8738 | 0.8738 | 12.4726 |
+| Large + dropout 0.5 | 5871562 | 17 | 24 | 0.4158 | 0.4603 | 0.9955 | 0.8824 | 0.1131 | 0.8694 | 0.8750 | 12.4597 |
+| Large + weight decay 5e-4 | 5871562 | 5 | 7 | 0.4597 | 0.4597 | 1.0000 | 0.8792 | 0.1208 | 0.8698 | 0.8679 | 12.4499 |
+| Large + weight decay 2e-3 | 5871562 | 7 | 9 | 0.3676 | 0.6937 | 0.9387 | 0.8018 | 0.1369 | 0.8080 | 0.8807 | 12.4458 |
+
+task 2 done in 52m37s
