@@ -1,0 +1,44 @@
+{
+  "MLP": {
+    "best_config": {
+      "hidden": [
+        1024,
+        512,
+        256
+      ],
+      "lr": 0.0003,
+      "dropout": 0.0
+    },
+    "weight_decay_final_training": 0.0,
+    "device": "Tesla T4",
+    "test_acc": 0.5524,
+    "test_loss": 1.5517628295898438,
+    "params": 3805450,
+    "param_memory_mb": 14.516639709472656,
+    "peak_train_mem_mb": 83.26708984375,
+    "sec_per_epoch": 0.9509631951649984,
+    "inference_ms_per_image": 0.002498936653137207,
+    "best_val_epoch": 10,
+    "n_configs_searched": 8,
+    "total_search_time_s": 153.95891118049622
+  },
+  "CNN": {
+    "best_config": {
+      "c": 64,
+      "lr": 0.001,
+      "dropout": 0.0
+    },
+    "weight_decay_final_training": 0.0,
+    "device": "Tesla T4",
+    "test_acc": 0.8414,
+    "test_loss": 0.8361647705078125,
+    "params": 1462730,
+    "param_memory_mb": 5.579872131347656,
+    "peak_train_mem_mb": 1616.27392578125,
+    "sec_per_epoch": 8.585555418332417,
+    "inference_ms_per_image": 0.07078630924224853,
+    "best_val_epoch": 21,
+    "n_configs_searched": 8,
+    "total_search_time_s": 1515.6967103481293
+  }
+}

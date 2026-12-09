@@ -1,0 +1,34 @@
+{
+  "MLP": {
+    "test_acc": 0.5524,
+    "params": 3805450,
+    "param_memory_mb": 14.516639709472656,
+    "sec_per_epoch": 0.9731259743372599,
+    "peak_train_mem_mb": 100.51708984375,
+    "inference_ms_per_image": 0.0027498483657836916
+  },
+  "CNN": {
+    "test_acc": 0.841,
+    "params": 1462730,
+    "param_memory_mb": 5.579872131347656,
+    "sec_per_epoch": 8.602290693918864,
+    "peak_train_mem_mb": 1616.77392578125,
+    "inference_ms_per_image": 0.07092316150665283
+  },
+  "Hybrid (CNN stem only)": {
+    "test_acc": 0.7738,
+    "params": 117450,
+    "param_memory_mb": 0.44803619384765625,
+    "sec_per_epoch": 7.639181574185689,
+    "peak_train_mem_mb": 1594.744140625,
+    "inference_ms_per_image": 0.06570048332214355
+  },
+  "Hybrid CNN + Mixer": {
+    "test_acc": 0.8178,
+    "params": 449482,
+    "param_memory_mb": 1.7146377563476562,
+    "sec_per_epoch": 13.159382263819376,
+    "peak_train_mem_mb": 1599.814453125,
+    "inference_ms_per_image": 0.10786869525909423
+  }
+}

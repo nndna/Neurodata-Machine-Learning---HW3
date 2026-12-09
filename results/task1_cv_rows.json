@@ -1,0 +1,134 @@
+{
+  "MLP": [
+    {
+      "model": "MLP",
+      "config_id": "cfg 1",
+      "config": "{'hidden': (512, 256), 'lr': 0.001, 'dropout': 0.0}",
+      "cv_mean_acc": 0.5468200044375447,
+      "cv_std_acc": 0.0004221476169468854,
+      "search_time_s": 16.35575246810913
+    },
+    {
+      "model": "MLP",
+      "config_id": "cfg 2",
+      "config": "{'hidden': (512, 256), 'lr': 0.001, 'dropout': 0.3}",
+      "cv_mean_acc": 0.5345999920275205,
+      "cv_std_acc": 0.0025873124944201468,
+      "search_time_s": 15.972602128982544
+    },
+    {
+      "model": "MLP",
+      "config_id": "cfg 3",
+      "config": "{'hidden': (512, 256), 'lr': 0.0003, 'dropout': 0.0}",
+      "cv_mean_acc": 0.5460599404356566,
+      "cv_std_acc": 0.003120300736860495,
+      "search_time_s": 14.937130451202393
+    },
+    {
+      "model": "MLP",
+      "config_id": "cfg 4",
+      "config": "{'hidden': (512, 256), 'lr': 0.0003, 'dropout': 0.3}",
+      "cv_mean_acc": 0.5316599476242804,
+      "cv_std_acc": 0.0022201261226784366,
+      "search_time_s": 15.891844749450684
+    },
+    {
+      "model": "MLP",
+      "config_id": "cfg 5",
+      "config": "{'hidden': (1024, 512, 256), 'lr': 0.001, 'dropout': 0.0}",
+      "cv_mean_acc": 0.5510599532399127,
+      "cv_std_acc": 0.001656119504829885,
+      "search_time_s": 22.042473554611206
+    },
+    {
+      "model": "MLP",
+      "config_id": "cfg 6",
+      "config": "{'hidden': (1024, 512, 256), 'lr': 0.001, 'dropout': 0.3}",
+      "cv_mean_acc": 0.5360399452277366,
+      "cv_std_acc": 0.0019420608115281973,
+      "search_time_s": 23.459516286849976
+    },
+    {
+      "model": "MLP",
+      "config_id": "cfg 7",
+      "config": "{'hidden': (1024, 512, 256), 'lr': 0.0003, 'dropout': 0.0}",
+      "cv_mean_acc": 0.5577599788457849,
+      "cv_std_acc": 0.0013934563955664066,
+      "search_time_s": 22.07133960723877
+    },
+    {
+      "model": "MLP",
+      "config_id": "cfg 8",
+      "config": "{'hidden': (1024, 512, 256), 'lr': 0.0003, 'dropout': 0.3}",
+      "cv_mean_acc": 0.5407199800321766,
+      "cv_std_acc": 0.001227579781521966,
+      "search_time_s": 23.228251934051514
+    }
+  ],
+  "CNN": [
+    {
+      "model": "CNN",
+      "config_id": "cfg 1",
+      "config": "{'c': 32, 'lr': 0.001, 'dropout': 0.0}",
+      "cv_mean_acc": 0.7943199422343006,
+      "cv_std_acc": 0.0037418046213040833,
+      "search_time_s": 158.45034289360046
+    },
+    {
+      "model": "CNN",
+      "config_id": "cfg 2",
+      "config": "{'c': 32, 'lr': 0.001, 'dropout': 0.3}",
+      "cv_mean_acc": 0.7911200050329966,
+      "cv_std_acc": 0.0036050721516819088,
+      "search_time_s": 150.1505365371704
+    },
+    {
+      "model": "CNN",
+      "config_id": "cfg 3",
+      "config": "{'c': 32, 'lr': 0.0003, 'dropout': 0.0}",
+      "cv_mean_acc": 0.750540000600444,
+      "cv_std_acc": 0.0011269427153959282,
+      "search_time_s": 149.9484293460846
+    },
+    {
+      "model": "CNN",
+      "config_id": "cfg 4",
+      "config": "{'c': 32, 'lr': 0.0003, 'dropout': 0.3}",
+      "cv_mean_acc": 0.751420007001276,
+      "cv_std_acc": 0.002218350274057681,
+      "search_time_s": 150.18734169006348
+    },
+    {
+      "model": "CNN",
+      "config_id": "cfg 5",
+      "config": "{'c': 64, 'lr': 0.001, 'dropout': 0.0}",
+      "cv_mean_acc": 0.8192600098556051,
+      "cv_std_acc": 0.0008802215943360215,
+      "search_time_s": 226.60438585281372
+    },
+    {
+      "model": "CNN",
+      "config_id": "cfg 6",
+      "config": "{'c': 64, 'lr': 0.001, 'dropout': 0.3}",
+      "cv_mean_acc": 0.813419931049357,
+      "cv_std_acc": 0.0024456364076479746,
+      "search_time_s": 226.70968437194824
+    },
+    {
+      "model": "CNN",
+      "config_id": "cfg 7",
+      "config": "{'c': 64, 'lr': 0.0003, 'dropout': 0.0}",
+      "cv_mean_acc": 0.7942599374341567,
+      "cv_std_acc": 0.003021015823584484,
+      "search_time_s": 226.76280736923218
+    },
+    {
+      "model": "CNN",
+      "config_id": "cfg 8",
+      "config": "{'c': 64, 'lr': 0.0003, 'dropout': 0.3}",
+      "cv_mean_acc": 0.7948199562349806,
+      "cv_std_acc": 0.0021852976670564714,
+      "search_time_s": 226.8831822872162
+    }
+  ]
+}
