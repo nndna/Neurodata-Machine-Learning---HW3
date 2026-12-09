@@ -3,7 +3,7 @@
 Machine Learning & Neural Networks for Neuroscience, Bar-Ilan University.
 Daniil Miloserdov and Nandana Dileep.
 
-The report is in [`report/HW3_report.pdf`](HW3_report.pdf).
+The report is in [`HW3_report.pdf`](HW3_report.pdf).
 
 ## What is where
 
