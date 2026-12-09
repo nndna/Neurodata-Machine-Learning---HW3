@@ -1,0 +1,419 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}{../figures/}}
+\setlength{\parskip}{4pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Machine Learning \& Neural Networks for Neuroscience\\[2pt]
+\large Homework 3: MLP vs.\ CNN on CIFAR-10}
+\author{Daniil Miloserdov \and Nandana Dileep}
+\date{December 2026, Bar-Ilan University}
+
+\begin{document}
+\maketitle
+
+\noindent Code (one script per task, plus shared code): \todo{add GitHub link}
+
+\section*{Setup}
+
+Everything is in PyTorch and was run on Kaggle (one Tesla T4 GPU). CIFAR-10 has 50,000 training and 10,000 test images of size $32\times32\times3$ in 10 classes. We normalized every color channel with the training mean and SD and kept the whole dataset on the GPU, which made training much faster than a normal data loader.
+
+From the 50,000 training images we kept 5,000 aside as a validation set. Every model is saved at the epoch with the best validation accuracy, and the test set is used exactly once per model, at the very end. Seeds are fixed. GPU training is not bit-exact, so when the same model is trained twice the test accuracy moves a bit: for the CNN we got 0.840 to 0.842 in different scripts, for the MLP 0.552 and 0.568. So differences of about 1 to 1.5 percentage points (pp) should not be taken too seriously.
+
+\section{MLP vs.\ CNN (35 points)}
+
+\subsection{Models and hyperparameter search}
+
+\begin{itemize}
+  \item MLP: the image is flattened into a vector of $3\cdot32\cdot32 = 3072$ numbers, followed by 2 or 3 hidden layers with ReLU (and optional dropout) and an output layer with 10 units.
+  \item CNN: 4 convolutional layers and 2 fully connected (FC) layers, so 6 layers in total. The first convolution is $5\times5$ (easier to look at later), the others are $3\times3$. Every convolution is followed by BatchNorm and ReLU, and max pooling halves the image size three times ($32\to16\to8\to4$). With $c$ channels the layers have $c, c, 2c, 4c$ filters, then FC 256 and FC 10.
+\end{itemize}
+
+Both models were trained with Adam, batch size 128 and a cosine learning rate schedule (the learning rate slowly goes down to zero by the last epoch).
+
+For the hyperparameter search we used 3-fold cross-validation on all 50,000 training images: each configuration is trained 3 times for 10 epochs, each time on two thirds of the data, and validated on the remaining third. We searched 8 configurations per model:
+\begin{itemize}
+  \item MLP: hidden layers $(512, 256)$ or $(1024, 512, 256)$, learning rate $10^{-3}$ or $3\cdot10^{-4}$, dropout 0 or 0.3;
+  \item CNN: $c = 32$ or $64$ channels, learning rate $10^{-3}$ or $3\cdot10^{-4}$, dropout 0 or 0.3.
+\end{itemize}
+The full results are in Appendix~\ref{app:cv}. The winners were the MLP with $(1024, 512, 256)$, learning rate $3\cdot10^{-4}$ and no dropout (CV accuracy $0.558 \pm 0.001$), and the CNN with $c=64$, learning rate $10^{-3}$ and no dropout ($0.819 \pm 0.001$). These two were then trained for 30 epochs on 45,000 images and tested.
+
+\subsection{Results}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\toprule
+ & MLP & CNN \\
+\midrule
+Test accuracy & 0.552 & \textbf{0.841} \\
+Parameters & 3.81M & 1.46M \\
+Spread of CV accuracy over the 8 configs & 2.6 pp & 6.9 pp \\
+Time for the whole hyperparameter search & 2.6 min & 25.3 min \\
+Seconds per training epoch & 0.95 & 8.59 \\
+Inference time (ms per image) & 0.003 & 0.071 \\
+Peak GPU memory during training & 83 MB & 1616 MB \\
+\bottomrule
+\end{tabular}
+\caption{MLP vs.\ CNN, best configuration of each.}
+\label{tab:t1}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{task1_comparison.png}
+  \caption{Accuracy, size, speed and memory of the two models (measured on the same GPU).}
+\end{figure}
+
+\textbf{Accuracy and parameters.} The CNN is 29 pp more accurate while having 2.6 times \emph{fewer} parameters. In the MLP every pixel has its own weight in every neuron of the first layer (that layer alone has $3072 \times 1024 \approx 3.1$M weights), so it has to learn the same pattern separately for every position in the image. A CNN uses one small filter (9 weights for a $3\times3$ kernel per input channel) and slides it over the whole image, so a pattern learned in one place works everywhere.
+
+\textbf{Speed and memory.} Here the order flips: the CNN is about 9 times slower per epoch, 28 times slower at inference, and needs 19 times more GPU memory. Parameters are only the weights, while time and memory go into the computations: each filter is applied at every position of the image, and all intermediate feature maps (64 channels $\times$ $32\times32$ for every image in the batch) have to be stored for backpropagation. The MLP only multiplies a few matrices with one vector per image.
+
+\textbf{Hyperparameter tuning.} For the MLP the choice of hyperparameters barely mattered: all 8 configs are within 2.6 pp, so the model is stuck at its ceiling. For the CNN it mattered much more (6.9 pp): 64 channels beat 32 by 2.5 to 4 pp, and with the smaller learning rate the CNN did not manage to train enough in 10 epochs. Dropout made both models slightly worse, probably because 10 epochs are too few for a model with dropout to catch up. The CNN search was also about 10 times more expensive in time. The SDs over the folds are tiny (0.0004 to 0.004), so differences bigger than about 1 pp between configs are real.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.8\linewidth]{task1_curves.png}
+  \caption{Learning curves of the best MLP and the best CNN.}
+\end{figure}
+
+\textbf{Learning curves.} Both models reach 100\% training accuracy (the CNN by epoch 15, the MLP by epoch 23), so both memorize the training set. The MLP overfits hard: its validation loss is lowest around epoch 5 (about 1.3) and then climbs to 3.2, while its validation accuracy stays flat at about 0.55. The CNN overfits too, but much more mildly (validation loss from about 0.6 up to 0.8), and its validation accuracy keeps going up to about 0.85. The validation loss goes up while the accuracy does not go down, which means the models keep predicting the same classes but get more and more confident about their mistakes, and the loss punishes confident mistakes a lot.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.95\linewidth]{task1_confusion.png}
+  \caption{Normalized confusion matrices on the test set (rows: true class).}
+\end{figure}
+
+\textbf{Confusion matrices.} The CNN is best on vehicles (automobile 0.92, truck 0.90, ship 0.89, airplane 0.87) and worst on animals (cat 0.73, bird 0.74, dog 0.78), mostly because of cat vs.\ dog (0.11 and 0.12), which honestly look very similar at $32\times32$. The MLP's mistakes look like it is judging by the vibes of the image, meaning the colors and the background: airplane $\to$ ship 0.14 (blue sky vs.\ blue water), bird $\to$ deer 0.17 (green background), automobile $\to$ truck 0.17, dog $\to$ cat 0.23. Its worst classes are bird and dog (0.37).
+
+\subsection{Interpretability}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.85\linewidth]{task1_mlp_weights.png}
+  \caption{MLP: the 32 first-layer neurons with the largest weights, each reshaped back into a $32\times32\times3$ image.}
+\end{figure}
+
+\textbf{MLP weights.} Every first-layer neuron has one weight per pixel and color, so its weights can be shown as an image of what it reacts to. Many of them are easy to read: green blobs in the center (frog or deer on grass), red blobs (red cars), horizontal bands (a horizon, which fits ships and airplanes), vertical shapes. The catch is that every template is glued to one position: if the object moves a few pixels, the template no longer matches.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{task1_cnn_filters.png}
+  \caption{CNN: the 32 first-layer $5\times5$ filters that changed most. Left: trained weights. Right: change during training (trained minus initial weights).}
+\end{figure}
+
+\textbf{CNN filters.} Lowkey disappointing: the first-layer filters look like colorful noise, and even the change from the random initialization shows only a few smooth color areas. We think this is common for networks with BatchNorm, where the scale of the weights does not matter much, but we did not test this. So single CNN filters are hard to interpret, and the feature maps tell much more.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.8\linewidth]{task1_cnn_feature_maps.png}
+  \caption{CNN feature maps for one test image (the 8 most active channels of each conv layer).}
+\end{figure}
+
+\textbf{CNN feature maps.} The first two layers ($32\times32$) clearly show the edges of the cat and of the background. The third layer ($16\times16$) reacts to bigger parts, and the fourth ($8\times8$) is abstract blobs that are hard to name. The heatmaps in Section~\ref{sec:extra} show the same thing from the other side: the CNN looks at the object, the MLP at the whole picture.
+
+\subsection{Which architecture for which task}
+
+The CNN wins whenever the data has a spatial (or temporal) structure, where it matters what is next to what and a pattern can show up anywhere: images, audio spectrograms, neural signals, medical scans. The MLP fits data without such structure, where the features have no neighbors and no order, for example tabular data (age, income, questionnaire answers). It is also a good final classifier on top of features extracted by a CNN, which is what the two FC layers at the end of our CNN do.
+
+\section{Overfitting analysis (25 points)}
+
+We compared the CNN from Task 1 ($c=64$, 1.46M parameters) with a larger CNN: 3 blocks of 2 conv layers with 64, 128 and 256 channels (BatchNorm, ReLU, max pooling), followed by FC layers $4096\to1024\to512\to10$, so 5.87M parameters, 4 times more. To make the runs comparable, every run in this task uses plain SGD with momentum 0.9, a constant learning rate of 0.01 and 40 epochs, and the only thing that changes between runs is the model size or the regularization.
+
+\textbf{When does overfitting start?} We defined two computational thresholds:
+\begin{itemize}
+  \item \emph{loss rule}: overfitting starts at the epoch $e^*$ with the lowest validation loss so far, $L^*$, as soon as the validation loss after it stays above $1.02 \cdot L^*$ for 3 epochs in a row (so a single noisy bump does not count);
+  \item \emph{gap rule}: overfitting starts at the first epoch where train accuracy minus validation accuracy is larger than 10 pp.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+Run & Params & \shortstack{Onset\\(loss / gap)} & \shortstack{Min\\val loss} & \shortstack{Final\\train acc} & \shortstack{Final\\val acc} & Test acc \\
+\midrule
+Small CNN (Task 1) & 1.46M & 5 / 7 & 0.584 & 1.000 & 0.841 & 0.829 \\
+Large CNN & 5.87M & 5 / 6 & 0.534 & 1.000 & 0.873 & 0.864 \\
+Large + dropout 0.3 & 5.87M & 11 / 14 & 0.438 & 0.999 & 0.883 & 0.874 \\
+Large + dropout 0.5 & 5.87M & 17 / 24 & 0.416 & 0.996 & 0.882 & 0.875 \\
+Large + WD $5\cdot10^{-4}$ & 5.87M & 5 / 7 & 0.460 & 1.000 & 0.879 & 0.868 \\
+Large + WD $2\cdot10^{-3}$ & 5.87M & 7 / 9 & \textbf{0.368} & 0.939 & 0.802 & \textbf{0.881} \\
+\bottomrule
+\end{tabular}
+\caption{Overfitting onset (epoch) by both rules, and results (WD = weight decay). Test accuracy uses the weights from the best validation epoch.}
+\label{tab:t2}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.8\linewidth]{task2_size_effect.png}
+  \caption{Small vs.\ large CNN. Dashed lines: overfitting onset by the loss rule.}
+\end{figure}
+
+\textbf{Effect of model size.} Both models reach 100\% training accuracy and start overfitting after only 5 epochs: the validation loss hits its minimum and then goes up. Unexpectedly, the large model does not overfit earlier (epoch 5 for both by the loss rule, 6 vs.\ 7 by the gap rule), and it ends up 3.5 pp \emph{more} accurate on the test set (0.864 vs.\ 0.829). We expected more parameters to mean more overfitting, but the large model also has more conv layers (6 vs.\ 4) and seems to learn more useful features. Its overfitting shows up as higher confidence on mistakes (the loss), not as lower accuracy. Its validation loss also jumps around a lot (for example at epochs 19 and 23), which we think comes from the constant learning rate: without a schedule the large network keeps bouncing around the minimum.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.8\linewidth]{task2_regularization.png}
+  \caption{Large CNN with dropout and weight decay. Dashed lines: overfitting onset by the loss rule.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{task2_gap_and_weight_norm.png}
+  \caption{Left: generalization gap (validation loss minus train loss). Right: L2 norm of all weights.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.55\linewidth]{task2_weight_hist.png}
+  \caption{Weights of the first FC layer of the large CNN.}
+\end{figure}
+
+\textbf{Dropout vs.\ weight decay: results.} Dropout delayed overfitting the most: with 0.5 it starts more than 3 times later (epoch 17 instead of 5), with 0.3 at epoch 11, and the gap between training and validation grows the slowest. The best test accuracy came from weight decay $2\cdot10^{-3}$ (0.881), which also has the lowest validation loss of all (0.368), but the two dropout runs are right behind (0.875 and 0.874), so within noise these three are a tie. Weight decay $5\cdot10^{-4}$ did not change the onset at all, but towards the end its validation loss went down steadily (to 0.46) while the weight norm dropped from 29 to 20, so it made the model less overconfident without making it much more accurate (+0.4 pp). Overall regularization gave only about $+1$ to $+1.7$ pp on the test set; what it mostly changes is the loss and how fast overfitting starts.
+
+\textbf{Dropout vs.\ weight decay: computations.}
+\begin{itemize}
+  \item Weight decay adds $\lambda \sum w^2$ to the loss (with SGD this is exactly L2 regularization), so every step pulls every weight a bit towards zero: $w \leftarrow w - \eta(\nabla L + 2\lambda w)$. In our runs the weight norm with $\lambda = 2\cdot10^{-3}$ went down from 27 to about 10, and the weights of the first FC layer are squeezed into a narrow peak (SD 0.0028 vs.\ 0.011 without regularization, 4 times narrower). Small weights mean softer outputs, so the model cannot be extremely confident.
+  \item Dropout does not touch the weights at all. During training it sets each unit to zero with probability $p$ (and scales the rest by $1/(1-p)$), a new random mask at every step, and at test time it does nothing. The weight norm with dropout actually grew the most (to 43 to 45), and the weight histogram with dropout 0.5 looks just like the unregularized one (SD 0.013). It works differently: since any unit can disappear, the network cannot rely on single units and has to spread the information over many of them. It is a bit like training many smaller networks and averaging them.
+\end{itemize}
+So weight decay limits the size of the weights and dropout changes how the features are spread over units. That is why the two look so different inside but end up with a similar test accuracy.
+
+\textbf{Why weight decay $5\cdot10^{-4}$ did so little.} Every conv layer is followed by BatchNorm, which rescales its output anyway. Shrinking the conv weights therefore does not really limit the model, it mostly increases the effective learning rate. Only the FC layers at the end are actually regularized.
+
+\textbf{The weight decay $2\cdot10^{-3}$ crash.} At epoch 36 this run collapsed: training accuracy dropped from 1.0 to 0.83, validation accuracy from 0.88 to 0.76 and the training loss jumped to about 0.5. It only partly recovered by epoch 40 (train 0.94, validation 0.80), which is why its final numbers in Table~\ref{tab:t2} look bad. Our explanation is the same BatchNorm effect: strong weight decay keeps shrinking the conv weights, so the effective learning rate keeps growing until training becomes unstable. The weight norm had dropped to about 10 right before the crash and jumped back to 15 after it. In an earlier test run the same setting crashed in the last epoch too, so this does not look like bad luck. Thanks to saving the best-validation weights, the test accuracy of this run is still 0.881.
+
+\textbf{The two rules.} The loss rule always fires first (epoch 5 to 17), the gap rule 1 to 7 epochs later (6 to 24). This makes sense: first the model becomes overconfident (loss goes up), and only later the accuracies drift apart. The loss rule can also fire on a local dip: for both weight decay runs it fired at epoch 5 and 7, although their validation loss later went even lower (minimum at epochs 40 and 33). So we found it useful to look at both.
+
+\section{Augmentation (25 points)}
+
+We implemented five augmentations: random crop (random shift of up to 4 pixels, like padding by 4 and cropping $32\times32$), rotation (random angle in $[-15^\circ, 15^\circ]$), zoom (random scale in $[0.9, 1.2]$), horizontal flip and vertical flip (each with probability 0.5). All of them are combined into one random affine transformation per image and applied on the GPU, so they cost almost nothing (8.8 vs.\ 8.6 seconds per epoch).
+
+The augmentation happens on the fly, so every training image gets a new random version in every epoch. Over 30 epochs that is $30 \times 45{,}000 = 1.35$M different augmented images, without storing any of them.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.6\linewidth]{task3_augmentation_examples.png}
+  \caption{What every augmentation does to one image of 6 classes. The last row is the combination used in the main comparison.}
+\end{figure}
+
+\textbf{What each one does to the image.} The crop shifts the object and leaves a gray stripe at the border (the empty area is filled with the mean color of the dataset). Rotation tilts the image and creates gray corners. Zoom makes the object bigger or smaller. The horizontal flip gives a mirror image that still looks completely natural. The vertical flip turns everything upside down, which never happens in real CIFAR-10 photos.
+
+We retrained the Task 1 CNN (same settings, 30 epochs) without augmentation, with crop + rotation + zoom + horizontal flip (our main combination), with each augmentation alone, and with all five together. We left the vertical flip out of the main combination on purpose, because we expected it to hurt.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Run & Test acc & vs.\ no augm. & Final train acc & Train $-$ val gap \\
+\midrule
+No augmentation & 0.840 & & 1.000 & 0.155 \\
+Main (crop + rot + zoom + hflip) & 0.860 & $+2.0$ & 0.891 & 0.028 \\
+\midrule
+Only random crop & \textbf{0.872} & $+3.2$ & 0.964 & 0.086 \\
+Only horizontal flip & 0.861 & $+2.1$ & 1.000 & 0.124 \\
+Only rotation & 0.842 & $+0.2$ & 0.996 & 0.141 \\
+Only zoom & 0.840 & $0.0$ & 0.999 & 0.147 \\
+Only vertical flip & 0.805 & $-3.5$ & 0.999 & 0.182 \\
+All five incl.\ vertical flip & 0.800 & $-4.0$ & 0.827 & 0.016 \\
+\bottomrule
+\end{tabular}
+\caption{Test accuracy with and without augmentation, and every augmentation alone.}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.75\linewidth]{task3_curves.png}
+  \caption{The CNN with and without augmentation.}
+\end{figure}
+
+\textbf{With vs.\ without.} Augmentation improved the test accuracy from 0.840 to 0.860. Without augmentation the model memorizes the training set by epoch 15 (100\% train accuracy) and the validation loss climbs from about epoch 7, so it overfits. With augmentation the training accuracy stays around 0.89, because the network never sees the exact same image twice and cannot just memorize. The validation loss keeps going down almost until the end (to 0.41), and the train/validation gap is more than 5 times smaller. The validation accuracy was still rising at epoch 30, so with more epochs the gain would probably be larger.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.95\linewidth]{task3_confusion.png}
+  \caption{Confusion matrices without and with augmentation.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.48\linewidth]{task3_confusion_diff.png}
+  \hfill
+  \includegraphics[width=.5\linewidth]{task3_per_class.png}
+  \caption{Left: confusion matrix with augmentation minus without (blue = more often, red = less often). Right: test accuracy per class.}
+\end{figure}
+
+\textbf{Per class.} Augmentation helped most classes: bird $+11$ pp (0.75 $\to$ 0.86), frog $+6$, horse $+4$, airplane and automobile $+3$, truck $+2$, deer and ship $+1$. The exceptions are cat and dog, both $-5$ pp (cat 0.71 $\to$ 0.66, dog 0.76 $\to$ 0.71). They are actually confused with each other less than before (cat $\to$ dog 0.11 $\to$ 0.06, dog $\to$ cat 0.12 $\to$ 0.10), but now they leak into other animals (cat $\to$ bird and cat $\to$ frog 0.07 each, dog $\to$ horse 0.05). Our guess is that cats and dogs differ mostly in small details of the face and fur, and rotation and zoom blur exactly those details because they interpolate the pixels, so the model leans more on rough shape and color. This is one run with 1,000 test images per class, so per-class changes of 1 to 2 pp are within noise, but 5 pp and more are probably real.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.65\linewidth]{task3_test_accuracy.png}
+  \caption{Test accuracy of every augmentation run.}
+\end{figure}
+
+\textbf{Which augmentation does what.} The random crop alone was the best of all runs (0.872), even better than the main combination. We think the combination of four is simply too strong for 30 epochs (training accuracy only 0.89, the model is still learning), and rotation and zoom also blur the image a bit through interpolation, while the test images are sharp. A shift by whole pixels does not blur anything. The horizontal flip alone (0.861) is as good as the main combination: a mirrored cat is still a cat, and such photos really exist. Rotation and zoom alone barely help ($+0.2$ and $0$ pp), since CIFAR objects are mostly photographed upright and at a similar size. The vertical flip hurts, as we expected ($-3.5$ pp, and $-4.0$ together with the others): the test set has no upside-down cars or horses, so the model wastes capacity on images that never occur and loses an easy hint like ``sky on top, road at the bottom''. In short, the augmentations that copy variation the real data has (shifts, mirrors) helped, and the unrealistic one hurt.
+
+\section{Creativity task: hybrid CNN + MLP-Mixer (15 points)}
+
+\textbf{Intuition.} Convolutions are good at local things (edges, textures) because they share weights and look at small windows, but they need many layers before one unit ``sees'' the whole image. An MLP connects every input to every output, so it sees everything at once, but it has no idea which pixels are neighbors. Our hybrid puts the two together: a short CNN turns the image into an $8\times8$ grid of local feature vectors (64 ``patch tokens''), and then MLP blocks mix information across all 64 positions (a global view) and across channels. The MLP blocks are Mixer blocks from MLP-Mixer (Tolstikhin et al., 2021); the difference is that our tokens come from a CNN instead of raw image patches. This follows the ``patch-based MLP + CNN fusion'' idea from the assignment.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{task4_architecture.png}
+  \caption{Our hybrid architecture.}
+\end{figure}
+
+Each Mixer block has a token-mixing MLP ($64\to128\to64$, applied to every channel across positions) and a channel-mixing MLP ($128\to256\to128$, applied at every position across channels), both with LayerNorm before them, GELU, dropout 0.1 and a skip connection around them. After 4 blocks we average over the 64 tokens and use one linear layer. To see what the MLP part adds, we also trained the CNN stem alone (stem $\to$ average pooling $\to$ linear) as an ablation. All four models were trained for 30 epochs with Adam and the cosine schedule (MLP and CNN with their Task 1 settings, both hybrids with learning rate $10^{-3}$).
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Model & Test acc & Params & Sec/epoch & ms/image & GPU memory \\
+\midrule
+MLP & 0.552 & 3.81M & 1.0 & 0.003 & 101 MB \\
+CNN & \textbf{0.841} & 1.46M & 8.6 & 0.071 & 1617 MB \\
+Hybrid, CNN stem only & 0.774 & 0.12M & 7.6 & 0.066 & 1595 MB \\
+Hybrid CNN + Mixer & 0.818 & 0.45M & 13.2 & 0.108 & 1600 MB \\
+\bottomrule
+\end{tabular}
+\caption{The hybrid compared with the CNN and the MLP.}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{task4_comparison.png}
+  \caption{Accuracy, size, speed and memory of all four models.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.8\linewidth]{task4_curves.png}
+  \caption{Learning curves of the four models.}
+\end{figure}
+
+\textbf{What the MLP part adds.} The Mixer blocks raise the accuracy from 0.774 (stem only) to 0.818, $+4.4$ pp, so mixing all positions does add something on top of local features. But the stem alone is tiny (0.12M parameters) and was still learning at epoch 30 (training accuracy 0.89, validation loss still going down), so part of this gain could come from simply having more parameters. To separate the two effects we would need a stem with the same number of parameters, which we did not train.
+
+\textbf{Hybrid vs.\ MLP and CNN.} Compared with the MLP, the hybrid is 27 pp better with 8 times fewer parameters, so most of the work is done by the CNN part at the start. Compared with the CNN it is 2.3 pp worse (0.818 vs.\ 0.841), but with 3 times fewer parameters, so per parameter it is the most efficient model we trained. It is also the slowest (13.2 s per epoch, 1.5 times the CNN), because the Mixer blocks are many small operations (LayerNorm, transposes, two MLPs per block) that do not keep the GPU busy. The memory is about the same for all three conv models (around 1600 MB), since it is eaten by the first conv layers at full $32\times32$ resolution, which are the same in the CNN and in the hybrid.
+
+\textbf{It overfits more than the CNN.} The hybrid reaches 100\% training accuracy by epoch 24, and its validation loss rises from about epoch 7 to 1.18 (the CNN ends at about 0.82). Our explanation: the token-mixing MLP has a separate weight for every position on the $8\times8$ grid, just like a normal MLP, so it can learn ``what is where'' in specific training images and memorize them. A convolution uses the same filter everywhere, which makes memorizing harder. Together with the global view, the hybrid seems to have taken the MLP's habit of overfitting. We expect that the augmentation from Task 3 and more dropout would help it more than they help the CNN, but we did not test this.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.95\linewidth]{task4_confusion.png}
+  \caption{Confusion matrices of the CNN and the hybrid.}
+\end{figure}
+
+The hybrid makes the same kind of mistakes as the CNN, just a bit more of them: cat 0.65 vs.\ 0.70 (cat $\to$ dog 0.12 for both), dog 0.72 vs.\ 0.78 (dog $\to$ cat 0.14 vs.\ 0.10), deer 0.80 vs.\ 0.83, frog 0.86 vs.\ 0.89, airplane 0.84 vs.\ 0.87. Bird is the only class where the hybrid is slightly better (0.76 vs.\ 0.74). So the Mixer does not change which classes get confused.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.9\linewidth]{task4_token_mixing_weights.png}
+  \caption{Token-mixing weights of the first Mixer block: each $8\times8$ map shows how one hidden unit combines the 64 positions of the image.}
+\end{figure}
+
+The token-mixing weights look scattered: a unit combines positions from all over the grid, not only neighboring ones. This fits the idea of global mixing (the MLP part did not learn locality on its own), but beyond that we could not read much from them.
+
+Caveats: the hybrid's learning rate was not tuned, the models have different sizes, and this is one run per model, so the 2 pp gap to the CNN is only a rough estimate.
+
+\section{Extra: where do the models look?}
+\label{sec:extra}
+
+To see what the models actually use, we retrained the MLP, the CNN and the hybrid with the same settings (test accuracy 0.568, 0.842 and 0.821) and made heatmaps of which parts of an image drove the prediction:
+\begin{itemize}
+  \item for the CNN and the hybrid we used Grad-CAM on the last $8\times8$ feature map: the gradient of the predicted class score says how important each channel is, and the weighted sum of the feature maps (only the positive part) gives a coarse map, upscaled to $32\times32$;
+  \item the MLP has no feature maps, so we used SmoothGrad: the gradient of the predicted class score with respect to every pixel, averaged over 16 noisy copies of the image.
+\end{itemize}
+The methods are different (Grad-CAM gives blurry $8\times8$ blobs, SmoothGrad is pixel-level and grainy), so we only compare where each model looks. These are a few single images, so treat them as examples.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.62\linewidth]{bonus_heatmaps_correct.png}
+  \caption{Heatmaps for images the CNN classifies correctly (red = more important). Titles: prediction and its probability, green if correct.}
+\end{figure}
+
+The CNN mostly looks at the object, although not always at the part we would pick: the frog itself, the front of the horse, the hull of the ship, and for the airplane the area right under the fuselage. For the bird its map spreads over the bird and the grass around it. The MLP looks at everything a bit and has no clear focus. It got two of these six images wrong: the dark bird on grass as ``dog'' (0.55) and the frog in green leaves as ``deer'' (0.81), the same ``judging by colors and background'' behavior we saw in its confusion matrix. The exception is again the white horse on a dark background, where even the MLP's map follows the silhouette, so a high-contrast object can be picked up by the MLP too. The hybrid often looks at the surroundings: the right edge of the frog image, the ground under the horse, the left edge of the ship. It still got those right, but it called the car a ``truck'' (0.64) and the bird a ``deer'' (0.96). This matches what we said in Task 4: its MLP part mixes the whole image and is tied to positions, so it relies more on context, which may also explain why it overfits more.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.62\linewidth]{bonus_heatmaps_mistakes.png}
+  \caption{Heatmaps for three images the CNN gets wrong.}
+\end{figure}
+
+On the CNN's mistakes the maps also make sense. For the cat called ``dog'' (1.00) the CNN focused on the head, which is exactly the hard part, and the hybrid made the same mistake with the same confidence. For the dog called ``cat'' the CNN looked at the head and the edge of the blanket and was less sure (0.76); the hybrid also said ``cat'' (0.69) while looking almost only at the background above the dog. For the car called ``truck'' (0.59) the CNN looked at the lower right corner (bumper and wheel). The hybrid got this car right (1.00), mostly looking at the ground under it, and the MLP was right on both the car and the cat, so on hard images the three models often go wrong on different things.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.6\linewidth]{bonus_cnn_mistakes.png}
+  \caption{The 16 test images where the CNN was wrong and most confident.}
+\end{figure}
+
+\textbf{The CNN's most confident mistakes} all have probability 1.00. The model is not unsure even when it is wrong, which is the same overconfidence that made the validation loss rise in Tasks 1 and 2. They fall into a few groups:
+\begin{itemize}
+  \item context: an ostrich-like bird on grass $\to$ airplane, a ship photographed against the sky $\to$ airplane, a truck seen from behind against a gray wall $\to$ ship, an old red airplane standing on grass $\to$ automobile. So even the CNN partly uses ``sky means airplane, flat gray background means ship'';
+  \item fuzzy class borders: a red pickup labeled truck $\to$ automobile, a red car in a showroom and a white van, both labeled automobile $\to$ truck (honestly, people would argue here too);
+  \item cats: 6 of the 16 images are cats, called dog (twice), bird (a black cat on a chair, a white cat in grass) and frog. Together with a close-up deer $\to$ dog, this is the same animal confusion as in the confusion matrices;
+  \item possible label errors: an image labeled ``cat'' looks like a green frog, and a ``bird'' predicted as frog also looks like a toad. If they really are mislabeled, the model was right.
+\end{itemize}
+
+\appendix
+\section{Hyperparameter search (Task 1)}
+\label{app:cv}
+
+3-fold cross-validation on the 50,000 training images, 10 epochs per fold, Adam with a cosine schedule. CV accuracy is the mean $\pm$ SD of the validation accuracy over the 3 folds; time is for all 3 folds of one configuration on a T4.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{llccc}
+\toprule
+Model & Configuration & CV accuracy & SD & Time (s) \\
+\midrule
+MLP & hidden (512, 256), lr $10^{-3}$, dropout 0 & 0.5468 & 0.0004 & 16.4 \\
+MLP & hidden (512, 256), lr $10^{-3}$, dropout 0.3 & 0.5346 & 0.0026 & 16.0 \\
+MLP & hidden (512, 256), lr $3\cdot10^{-4}$, dropout 0 & 0.5461 & 0.0031 & 14.9 \\
+MLP & hidden (512, 256), lr $3\cdot10^{-4}$, dropout 0.3 & 0.5317 & 0.0022 & 15.9 \\
+MLP & hidden (1024, 512, 256), lr $10^{-3}$, dropout 0 & 0.5511 & 0.0017 & 22.0 \\
+MLP & hidden (1024, 512, 256), lr $10^{-3}$, dropout 0.3 & 0.5360 & 0.0019 & 23.5 \\
+MLP & \textbf{hidden (1024, 512, 256), lr $3\cdot10^{-4}$, dropout 0} & \textbf{0.5578} & 0.0014 & 22.1 \\
+MLP & hidden (1024, 512, 256), lr $3\cdot10^{-4}$, dropout 0.3 & 0.5407 & 0.0012 & 23.2 \\
+\midrule
+CNN & $c=32$, lr $10^{-3}$, dropout 0 & 0.7943 & 0.0037 & 158.5 \\
+CNN & $c=32$, lr $10^{-3}$, dropout 0.3 & 0.7911 & 0.0036 & 150.2 \\
+CNN & $c=32$, lr $3\cdot10^{-4}$, dropout 0 & 0.7505 & 0.0011 & 149.9 \\
+CNN & $c=32$, lr $3\cdot10^{-4}$, dropout 0.3 & 0.7514 & 0.0022 & 150.2 \\
+CNN & \textbf{$c=64$, lr $10^{-3}$, dropout 0} & \textbf{0.8193} & 0.0009 & 226.6 \\
+CNN & $c=64$, lr $10^{-3}$, dropout 0.3 & 0.8134 & 0.0024 & 226.7 \\
+CNN & $c=64$, lr $3\cdot10^{-4}$, dropout 0 & 0.7943 & 0.0030 & 226.8 \\
+CNN & $c=64$, lr $3\cdot10^{-4}$, dropout 0.3 & 0.7948 & 0.0022 & 226.9 \\
+\bottomrule
+\end{tabular}
+\caption{All 16 configurations. Bold: selected.}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{task1_cv_search.png}
+  \caption{The same results as a chart (orange = selected configuration).}
+\end{figure}
+
+\section*{Contributions}
+
+\todo{who did what}
+
+\end{document}
